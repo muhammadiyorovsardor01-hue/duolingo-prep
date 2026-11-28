@@ -307,9 +307,12 @@ function validateGeneratedQuestion(type, raw, difficulty) {
         }))
       };
     }
-    case 'listen_type':
+    case 'listen_type': {
+      if (!raw.sentence || String(raw.sentence).trim().split(/\s+/).length < 3) throw new Error('Invalid sentence');
+      return { ...base, sentence: String(raw.sentence).trim() };
+    }
     case 'read_aloud': {
-      if (!raw.sentence || String(raw.sentence).split(/\s+/).length < 5) throw new Error('Invalid sentence');
+      if (!raw.sentence || String(raw.sentence).trim().split(/\s+/).length < 5) throw new Error('Invalid sentence');
       return { ...base, sentence: String(raw.sentence).trim() };
     }
     case 'interactive_reading': {
@@ -360,6 +363,13 @@ function validateGeneratedQuestion(type, raw, difficulty) {
 
 export async function generateQuestion({ apiKey, model = DEFAULT_GEMINI_MODEL, type, difficulty = 3, recentPrompts = [] }) {
   const cefr = CEFR_BY_DIFF[difficulty] || CEFR_BY_DIFF[3];
+  const listenWordRange = {
+    1: '4-6 words',
+    2: '6-8 words',
+    3: '7-10 words',
+    4: '9-12 words',
+    5: '10-14 words'
+  }[difficulty] || '7-10 words';
   const avoidNote = recentPrompts.length
     ? `Avoid repeating these recent topics/words: ${recentPrompts.slice(-6).join(' | ')}`
     : '';
@@ -368,7 +378,7 @@ export async function generateQuestion({ apiKey, model = DEFAULT_GEMINI_MODEL, t
     read_select: `Create 1 DET "Read and Select" item at ${cefr}. Decide randomly (50/50) whether to generate a real English word or a plausible English-looking non-word (like "prevalate" or "untrastive"). Return JSON: {"word": "string", "isReal": true}`,
     fill_blanks: `Create 1 DET "Fill in the Blanks" sentence at ${cefr} with ONE masked word in the middle/end where the first half (prefix) is shown and the second half (missing, 3-6 letters, letters only) must be typed. Return JSON: {"before": "text before the blank including trailing space ", "prefix": "first 2-4 letters", "missing": "remaining letters only", "after": " remaining text with leading space."}`,
     read_complete: `Create 1 DET "Read and Complete" C-test passage (65-85 words) at ${cefr}. Keep the FIRST sentence and LAST sentence completely intact (only "text" entries). Inside middle sentences, put 7 to 9 word blanks where "prefix" is the first half of the word and "missing" is the second half (letters only, lowercase). Interleave {"text": "... "} and {"prefix": "...", "missing": "..."} segments cleanly so joining them reconstructs a grammatically perfect passage. Return JSON: {"title": "Short Topic", "segments": [{"text": "Full first sentence. "}, {"text": "Next words "}, {"prefix": "ex", "missing": "ample"}, {"text": " ..."}, {"text": " Full final sentence."}]}`,
-    listen_type: `Create 1 natural academic or campus English sentence (10-18 words) for DET "Listen and Type" at ${cefr}. Return JSON: {"sentence": "..."}`,
+    listen_type: `Create 1 natural spoken English sentence (${listenWordRange}, everyday or campus speech without obscure jargon) for DET "Listen and Type" at ${cefr}. Return JSON: {"sentence": "..."}`,
     read_aloud: `Create 1 clear English sentence (12-20 words) for DET "Read Aloud" at ${cefr}. Return JSON: {"sentence": "..."}`,
     interactive_reading: `Create 1 full DET "Interactive Reading" passage at ${cefr} about science, culture, history, or technology. Structure JSON exactly as:
 {
