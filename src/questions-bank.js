@@ -1140,6 +1140,27 @@ const INTERACTIVE_LISTENING_BANK = [
     id: 'il1',
     difficulty: 2,
     scenario: 'You are a university student visiting your biology teaching assistant, Maya, during office hours to ask about a lab report deadline.',
+    scenarioAudio: 'You are a sophomore biology student visiting your teaching assistant, Maya, during her afternoon office hours. Earlier this week, your lab partner got sick and missed a data session, so you want to check the error calculation method and ask if your team can submit the cellular respiration lab report one day late.',
+    scenarioQuestions: [
+      {
+        question: 'Who are you meeting during office hours?',
+        prefix: 'I am meeting my biology',
+        suffix: '.',
+        expectedKeywords: ['teaching assistant', 'ta', 'maya']
+      },
+      {
+        question: 'Which part of the report do you want to check?',
+        prefix: 'I need to verify the',
+        suffix: 'method.',
+        expectedKeywords: ['error', 'calculation', 'data']
+      },
+      {
+        question: 'Why are you asking for extra time?',
+        prefix: 'My lab partner',
+        suffix: 'this week.',
+        expectedKeywords: ['sick', 'missed', 'ill']
+      }
+    ],
     peerName: 'Maya (TA)',
     turns: [
       {
@@ -1175,20 +1196,52 @@ const INTERACTIVE_LISTENING_BANK = [
       {
         audioText: 'Since you came by early to check, I can approve an extension until Thursday at five p.m. Just email me a quick reminder tonight.',
         options: [
-          'Thank you so much, Maya! I will send you that email right after class and submit on Thursday.',
+          'Got it, I will send that email tonight. Should both my partner and I upload the final PDF or just one of us?',
           'I refuse to submit any report this semester.',
           'Thursday is when I plan to drop out of school.',
           'Please cancel my library membership instead.'
         ],
-        correct: 'Thank you so much, Maya! I will send you that email right after class and submit on Thursday.'
+        correct: 'Got it, I will send that email tonight. Should both my partner and I upload the final PDF or just one of us?'
+      },
+      {
+        audioText: 'Only one partner needs to upload the group PDF to the course portal, as long as both of your student IDs appear on the cover page.',
+        options: [
+          'Thank you so much, Maya! I will double-check both IDs and upload our group report on Thursday.',
+          'Alright, I will submit twenty blank pages instead.',
+          'I never enrolled in the biology course anyway.',
+          'Where can I buy concert tickets on campus?'
+        ],
+        correct: 'Thank you so much, Maya! I will double-check both IDs and upload our group report on Thursday.'
       }
     ],
+    closingAudio: 'Sounds like a solid plan! Good luck finishing the lab report, and reach out if anything else comes up.',
     summaryPrompt: 'Summarize your conversation with Maya, including what you asked about the lab report and what you agreed on regarding the deadline.'
   },
   {
     id: 'il2',
     difficulty: 3,
     scenario: 'You are meeting your academic advisor, Dr. Patel, to plan your course registration for next semester.',
+    scenarioAudio: 'You are scheduling an advising appointment with Dr. Patel to choose classes for next semester. You currently work part-time on Fridays and want to register for an ethics seminar and a statistics class while confirming whether your calculus credit covers the prerequisite.',
+    scenarioQuestions: [
+      {
+        question: 'What is the advisor helping you with?',
+        prefix: 'Dr. Patel is helping me plan',
+        suffix: '.',
+        expectedKeywords: ['course', 'registration', 'classes', 'semester', 'schedule']
+      },
+      {
+        question: 'Which days do you want to keep free for your part-time job?',
+        prefix: 'I work part-time on',
+        suffix: '.',
+        expectedKeywords: ['friday', 'fridays']
+      },
+      {
+        question: 'What do you need to confirm for statistics?',
+        prefix: 'I want to check if I meet the',
+        suffix: '.',
+        expectedKeywords: ['prerequisite', 'calculus', 'credit']
+      }
+    ],
     peerName: 'Dr. Patel',
     turns: [
       {
@@ -1224,20 +1277,52 @@ const INTERACTIVE_LISTENING_BANK = [
       {
         audioText: 'Your calculus credit from last fall satisfies the prerequisite, so you are cleared to register as soon as the portal opens Friday morning.',
         options: [
-          'Awesome, thank you, Dr. Patel. I will log into the portal Friday morning and confirm my schedule.',
+          'Great news! Is there also a weekly discussion lab for statistics that I should sign up for?',
           'Wait, why did my laptop turn into a refrigerator?',
           'I will ignore the portal until next summer.',
           'Calculus is not a real branch of mathematics.'
         ],
-        correct: 'Awesome, thank you, Dr. Patel. I will log into the portal Friday morning and confirm my schedule.'
+        correct: 'Great news! Is there also a weekly discussion lab for statistics that I should sign up for?'
+      },
+      {
+        audioText: 'Yes, select the Wednesday afternoon lab section so it pairs smoothly with your morning seminar and leaves your Fridays completely free.',
+        options: [
+          'Awesome, thank you, Dr. Patel! I will register on Friday morning and pick the Wednesday lab.',
+          'Okay, I will schedule every class on Friday midnight.',
+          'Please erase my transcript from last fall.',
+          'I am going to switch my major to deep-sea diving.'
+        ],
+        correct: 'Awesome, thank you, Dr. Patel! I will register on Friday morning and pick the Wednesday lab.'
       }
     ],
+    closingAudio: 'You are all set for Friday registration! Email me if the portal throws any enrollment error.',
     summaryPrompt: 'Summarize your meeting with Dr. Patel, explaining your course plan for next semester and the next steps.'
   },
   {
     id: 'il3',
     difficulty: 3,
     scenario: 'You are speaking with a university librarian, Mr. Alvarez, to request access to rare historical newspapers for your term paper.',
+    scenarioAudio: 'You are visiting the special collections desk in the university library to speak with librarian Mr. Alvarez. You are writing a history paper on nineteen-twenties city streetcar transit and need to scan issues from spring nineteen twenty-four before the reading room closes at six.',
+    scenarioQuestions: [
+      {
+        question: 'What topic is your history paper about?',
+        prefix: 'I am researching 1920s city',
+        suffix: '.',
+        expectedKeywords: ['transit', 'streetcar', 'transport', 'newspaper']
+      },
+      {
+        question: 'Which specific time period do you need?',
+        prefix: 'I need newspapers from',
+        suffix: '1924.',
+        expectedKeywords: ['spring', '1924']
+      },
+      {
+        question: 'When does the reading room close today?',
+        prefix: 'The reading room closes at',
+        suffix: '.',
+        expectedKeywords: ['six', '6']
+      }
+    ],
     peerName: 'Mr. Alvarez (Librarian)',
     turns: [
       {
@@ -1273,24 +1358,56 @@ const INTERACTIVE_LISTENING_BANK = [
       {
         audioText: 'Yes, bring a USB drive or you can email the PDF files directly to your university account before our reading room closes at six.',
         options: [
-          'Perfect, I will use the scanner now and email the articles to myself before six. Thanks so much!',
+          'Great, I will email the scans to myself! Also, how should I cite a microfilm newspaper article in Chicago style?',
           'I will come back next year after I graduate.',
           'Please throw away the 1924 archive tomorrow.',
           'Thanks, I am going straight to the swimming pool instead.'
         ],
-        correct: 'Perfect, I will use the scanner now and email the articles to myself before six. Thanks so much!'
+        correct: 'Great, I will email the scans to myself! Also, how should I cite a microfilm newspaper article in Chicago style?'
+      },
+      {
+        audioText: 'Include the newspaper name, exact publication date, and note the library collection plus the reel number at the end of the citation.',
+        options: [
+          'Perfect, that helps a lot! I will get started on the reader now and finish before six.',
+          'Okay, I will make up random page numbers in my bibliography.',
+          'Do I have to return my computer monitor to the bookstore?',
+          'I prefer not citing any historical sources at all.'
+        ],
+        correct: 'Perfect, that helps a lot! I will get started on the reader now and finish before six.'
       }
     ],
+    closingAudio: 'Happy researching! Just ask at the desk if you need help threading the nineteen twenty-four microfilm reel.',
     summaryPrompt: 'Summarize your conversation with Mr. Alvarez, including what archive materials you needed and how you will save them.'
   },
   {
     id: 'il4',
     difficulty: 4,
     scenario: 'You are visiting the Study Abroad office to speak with an advisor, Claire, about a summer exchange fellowship.',
+    scenarioAudio: 'You are a junior environmental science student meeting Study Abroad advisor Claire about the summer sustainability fellowship in Copenhagen. You meet the three-point-three GPA requirement, though one faculty recommendation letter may arrive a few days after Friday’s essay deadline.',
+    scenarioQuestions: [
+      {
+        question: 'Where is the summer sustainability fellowship located?',
+        prefix: 'The fellowship takes place in',
+        suffix: '.',
+        expectedKeywords: ['copenhagen', 'denmark']
+      },
+      {
+        question: 'What is your current class standing and major?',
+        prefix: 'I am a junior in',
+        suffix: '.',
+        expectedKeywords: ['environmental', 'science']
+      },
+      {
+        question: 'Which document might arrive slightly later than Friday?',
+        prefix: 'One faculty',
+        suffix: 'might arrive next Tuesday.',
+        expectedKeywords: ['recommendation', 'letter', 'faculty']
+      }
+    ],
     peerName: 'Claire (Advisor)',
     turns: [
       {
-        audioText: 'Hi there! Have a seat. Are you calling about the summer sustainability fellowship in Copenhagen?',
+        audioText: 'Hi there! Have a seat. Are you inquiring about the summer sustainability fellowship in Copenhagen?',
         options: [
           'Yes! I am an environmental science junior and wanted to confirm the eligibility rules before applying.',
           'No, I came to repair the building’s elevator.',
@@ -1322,20 +1439,52 @@ const INTERACTIVE_LISTENING_BANK = [
       {
         audioText: 'An unofficial PDF from the student portal is enough for the first review round; we only request official transcripts if you are nominated.',
         options: [
-          'Got it, Claire. I will upload my essay and portal transcript by Friday and remind my professor before Tuesday.',
+          'Got it! And when will finalists be notified about short virtual interviews?',
           'Okay, I will delete my student portal account tonight.',
           'I prefer applying without submitting any documents.',
           'Thank you for the free train ticket to Antarctica.'
         ],
-        correct: 'Got it, Claire. I will upload my essay and portal transcript by Friday and remind my professor before Tuesday.'
+        correct: 'Got it! And when will finalists be notified about short virtual interviews?'
+      },
+      {
+        audioText: 'The selection committee sends interview invitations by the first Monday of next month, right after reviewing all files.',
+        options: [
+          'Awesome, Claire! I will upload my essay and portal transcript by Friday and remind my professor before Tuesday.',
+          'Sounds good, I will skip the virtual interview if invited.',
+          'Can I nominate my classmate without submitting essays?',
+          'Wait, which country is our campus library in?'
+        ],
+        correct: 'Awesome, Claire! I will upload my essay and portal transcript by Friday and remind my professor before Tuesday.'
       }
     ],
+    closingAudio: 'Best of luck with your fellowship application! We look forward to reading your sustainability essays.',
     summaryPrompt: 'Summarize your advising session with Claire, detailing the fellowship requirements, letter deadline, and transcript rules.'
   },
   {
     id: 'il5',
     difficulty: 3,
     scenario: 'You are the treasurer of the campus Robotics Club meeting the student activities coordinator, Jordan, to approve competition travel funding.',
+    scenarioAudio: 'You are the treasurer of the university Robotics Club meeting activities coordinator Jordan to finalize funding for a spring regional contest. Your grant request covers train tickets and registration for six teammates, and clubs receiving funds must host one open campus workshop afterward.',
+    scenarioQuestions: [
+      {
+        question: 'What role do you hold in the Robotics Club?',
+        prefix: 'I am the club',
+        suffix: '.',
+        expectedKeywords: ['treasurer', 'finance', 'budget']
+      },
+      {
+        question: 'How many club members need regional train tickets?',
+        prefix: 'The budget covers train tickets for',
+        suffix: 'team members.',
+        expectedKeywords: ['six', '6']
+      },
+      {
+        question: 'What must funded clubs organize on campus afterward?',
+        prefix: 'Clubs must host one open',
+        suffix: '.',
+        expectedKeywords: ['workshop', 'arduino', 'event']
+      }
+    ],
     peerName: 'Jordan (Coordinator)',
     turns: [
       {
@@ -1371,14 +1520,25 @@ const INTERACTIVE_LISTENING_BANK = [
       {
         audioText: 'An April Arduino workshop checks every box. Once you upload the workshop flyer draft, I will sign off on the transfer today.',
         options: [
-          'Awesome, Jordan! I will email you the flyer draft this afternoon so we can book the train tickets.',
+          'Great! Should we also submit a post-trip attendance sign-in sheet after the workshop wraps up?',
           'Wait, what is a robotics club again?',
           'I will wait until next semester to read your email.',
           'Please send the funding to my personal vacation account.'
         ],
-        correct: 'Awesome, Jordan! I will email you the flyer draft this afternoon so we can book the train tickets.'
+        correct: 'Great! Should we also submit a post-trip attendance sign-in sheet after the workshop wraps up?'
+      },
+      {
+        audioText: 'Yes, just attach a quick photo or digital sign-in list with your itemized travel receipts within five days after returning.',
+        options: [
+          'Awesome, Jordan! I will email the flyer draft this afternoon so we can book our train tickets.',
+          'Okay, I will delete all digital photos after the competition.',
+          'Let us cancel the workshop and return the robot parts.',
+          'Do train stations accept library cards instead of tickets?'
+        ],
+        correct: 'Awesome, Jordan! I will email the flyer draft this afternoon so we can book our train tickets.'
       }
     ],
+    closingAudio: 'Great meeting you! Safe travels to the spring robotics competition, and keep us posted on the April workshop.',
     summaryPrompt: 'Summarize your budget meeting with Jordan, mentioning what expenses are covered and what your club agreed to do in return.'
   }
 ];

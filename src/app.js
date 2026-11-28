@@ -360,17 +360,18 @@ function renderMockHome() {
     <div class="grid-2">
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
         <div>
-          <span class="tag tag-writing">~10 min · 11 Tasks</span>
+          <span class="tag tag-writing">~15 min · 8 Sections · 21 Tasks</span>
           <h2 style="margin:12px 0 8px;font-size:21px;font-weight:800;">⚡ ${escapeHtml(t(lang, 'expressTitle'))}</h2>
           <p style="color:var(--ink-muted);margin:0 0 14px;">${escapeHtml(t(lang, 'expressDesc'))}</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <span class="tag">Read &amp; Select</span>
-            <span class="tag">Fill in the Blanks</span>
-            <span class="tag">Read &amp; Complete</span>
-            <span class="tag">Listen &amp; Type</span>
-            <span class="tag">Read, Then Speak</span>
-            <span class="tag">Write Photo</span>
-            <span class="tag">Speak Photo</span>
+            <span class="tag">Read &amp; Select (5)</span>
+            <span class="tag">Fill Blanks (3)</span>
+            <span class="tag">Mixed Skills (4)</span>
+            <span class="tag">Interactive Reading</span>
+            <span class="tag">Interactive Listening</span>
+            <span class="tag">Writing (2)</span>
+            <span class="tag">Speaking (3)</span>
+            <span class="tag">Samples (2)</span>
           </div>
         </div>
         <button type="button" id="start-express-btn" class="btn btn-primary btn-lg">${escapeHtml(t(lang, 'startExpressMock'))}</button>
@@ -378,20 +379,18 @@ function renderMockHome() {
 
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;border-color:#FFD2A8;">
         <div>
-          <span class="tag tag-ai">~45–60 min · 43 Tasks · All 13 Official Types</span>
+          <span class="tag tag-ai">~45 min · 8 Sections · 47 Tasks · Official DET Format</span>
           <h2 style="margin:12px 0 8px;font-size:21px;font-weight:800;">🎯 ${escapeHtml(t(lang, 'fullTitle'))}</h2>
           <p style="color:var(--ink-muted);margin:0 0 14px;">${escapeHtml(t(lang, 'fullDesc'))}</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <span class="tag">Read &amp; Select (15)</span>
-            <span class="tag">Fill in the Blanks (6)</span>
-            <span class="tag">Read &amp; Complete (3)</span>
-            <span class="tag">Listen &amp; Type (6)</span>
-            <span class="tag">Interactive Reading (2)</span>
-            <span class="tag">Interactive Listening (2)</span>
-            <span class="tag">Write Photo (3)</span>
-            <span class="tag">Interactive Writing</span>
-            <span class="tag">Interactive Speaking</span>
-            <span class="tag">Samples &amp; Photo</span>
+            <span class="tag">1. Read &amp; Select</span>
+            <span class="tag">2. Fill Blanks</span>
+            <span class="tag">3. Mixed Skills</span>
+            <span class="tag">4. Interactive Reading</span>
+            <span class="tag">5. Interactive Listening</span>
+            <span class="tag">6. Writing</span>
+            <span class="tag">7. Speaking</span>
+            <span class="tag">8. W&amp;S Sample</span>
           </div>
         </div>
         <button type="button" id="start-full-btn" class="btn btn-success btn-lg">${escapeHtml(t(lang, 'startFullMock'))}</button>

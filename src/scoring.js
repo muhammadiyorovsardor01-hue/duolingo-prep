@@ -267,6 +267,41 @@ export function scoreToCefr(det) {
   return 'A1–A2';
 }
 
+export function scoreToBandLabel(det) {
+  const s = Number(det) || 10;
+  if (s >= 150) return 'EXPERT';
+  if (s >= 120) return 'ADVANCED';
+  if (s >= 85) return 'UPPER INTERMEDIATE';
+  if (s >= 60) return 'EARLY INTERMEDIATE';
+  return 'BASIC';
+}
+
+export function scoreToIeltsRange(det) {
+  const s = Number(det) || 10;
+  if (s >= 150) return '8–9';
+  if (s >= 140) return '7.5–8';
+  if (s >= 130) return '7–7.5';
+  if (s >= 120) return '6.5–7';
+  if (s >= 110) return '6–6.5';
+  if (s >= 100) return '5.5–6';
+  if (s >= 85) return '5–5.5';
+  if (s >= 70) return '4.5–5';
+  if (s >= 55) return '4–4.5';
+  return '<4.0';
+}
+
+export function scoreToToeflRange(det) {
+  const s = Number(det) || 10;
+  if (s >= 150) return '118–120';
+  if (s >= 135) return '110–117';
+  if (s >= 120) return '92–107';
+  if (s >= 105) return '74–88';
+  if (s >= 85) return '53–69';
+  if (s >= 70) return '38–52';
+  if (s >= 55) return '22–37';
+  return '0–21';
+}
+
 export function nextAdaptiveDifficulty(currentDiff, pctScore) {
   const curr = Math.max(1, Math.min(5, Number(currentDiff) || 3));
   if (pctScore >= 78) return Math.min(5, curr + 1);
@@ -463,7 +498,7 @@ export function gradeInteractiveReading(item, stageAnswers = {}) {
   };
 }
 
-export function gradeInteractiveListening(item, turnChoices = [], summaryDetScore = null) {
+export function gradeInteractiveListening(item, turnChoices = [], summaryDetScore = null, scenarioAnswers = null) {
   const turns = item.turns || [];
   let hits = 0;
   const turnDetails = turns.map((turn, idx) => {
@@ -472,7 +507,24 @@ export function gradeInteractiveListening(item, turnChoices = [], summaryDetScor
     if (ok) hits += 1;
     return { prompt: turn.audioText, expected: turn.correct, got: chosen || '(none)', ok };
   });
-  const mcPct = turns.length ? Math.round((hits / turns.length) * 100) : 0;
+
+  // Optional 3 scenario fill-in comprehension checks from video mock Phase A
+  let scenarioScorePct = null;
+  if (Array.isArray(scenarioAnswers) && Array.isArray(item.scenarioQuestions) && item.scenarioQuestions.length > 0) {
+    let scHits = 0;
+    item.scenarioQuestions.forEach((sq, idx) => {
+      const resp = normalizeText(scenarioAnswers[idx] || '');
+      const kws = Array.isArray(sq.expectedKeywords) ? sq.expectedKeywords : [];
+      const matched = kws.some((kw) => resp.includes(normalizeText(kw)));
+      if (matched) scHits += 1;
+    });
+    scenarioScorePct = Math.round((scHits / item.scenarioQuestions.length) * 100);
+  }
+
+  const turnsPct = turns.length ? Math.round((hits / turns.length) * 100) : 0;
+  const mcPct = scenarioScorePct !== null
+    ? Math.round(turnsPct * 0.72 + scenarioScorePct * 0.28)
+    : turnsPct;
   const listeningScore = estimateAbilityIRT([{
     type: 'interactive_listening',
     difficulty: item.difficulty || 3,
@@ -491,7 +543,7 @@ export function gradeInteractiveListening(item, turnChoices = [], summaryDetScor
 
   return {
     type: 'interactive_listening',
-    correct: hits === turns.length,
+    correct: hits === turns.length && (scenarioScorePct === null || scenarioScorePct >= 66),
     hits,
     totalTurns: turns.length,
     turnDetails,

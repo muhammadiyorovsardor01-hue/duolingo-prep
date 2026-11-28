@@ -1312,7 +1312,7 @@ export async function gradeAnyItem({ item, answer, settings = {} }) {
       }
     }
 
-    const base = gradeInteractiveListening(item, turnChoices, summaryDetScore);
+    const base = gradeInteractiveListening(item, turnChoices, summaryDetScore, answer?.scenarioAnswers || null);
     return { ...base, aiFeedback: aiSummaryEval, summaryText };
   }
 

@@ -3799,3 +3799,853 @@ button {
   font-weight: 800;
   flex-shrink: 0;
 }
+
+
+/* =========================================================
+   OFFICIAL 8-SECTION MOCK EXAM SHELL & TASK SCREENS
+   ========================================================= */
+.det-mock-header-plain {
+  border-bottom: none;
+}
+
+.det-mock-sub-single {
+  font-size: 13px;
+  font-weight: 600;
+  color: #777777;
+}
+
+.det-mock-welcome-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 110px;
+  background: #FFFFFF;
+}
+
+.det-mock-welcome-inner {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.det-mock-welcome-title {
+  margin: 0 0 22px;
+  font-size: clamp(22px, 5vw, 27px);
+  font-weight: 800;
+  color: #3C3C3C;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.det-mock-hw-details {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: left;
+  border: 1.5px solid #E5E5E5;
+  border-radius: 14px;
+  background: #FAFAFB;
+  padding: 10px 14px;
+}
+
+.det-mock-hw-details summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4B4B4B;
+  cursor: pointer;
+  list-style: none;
+}
+
+.det-mock-hw-body {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.det-mock-hw-video {
+  width: 100%;
+  height: 110px;
+  border-radius: 10px;
+  background: #10151F;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.det-mock-hw-video.hidden {
+  display: none;
+}
+
+.det-mock-hw-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4B4B4B;
+  cursor: pointer;
+}
+
+.det-mock-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 128px;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.det-mock-stage.centered {
+  justify-content: center;
+}
+
+/* Section Intro Screen (8-segment progress bar + stats box) */
+.det-sec-intro {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.det-sec-progress-wrap {
+  position: relative;
+  padding-top: 38px;
+  margin-bottom: 28px;
+}
+
+.det-sec-badge-anchor {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.det-sec-badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #1CB0F6;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  position: relative;
+}
+
+.det-sec-badge::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #1CB0F6;
+}
+
+.det-sec-segments {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border: 1.5px solid #E5E5E5;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.det-sec-seg {
+  height: 16px;
+  border-radius: 6px;
+  background: #F4F5F7;
+  border: 1.5px solid transparent;
+}
+
+.det-sec-seg.done {
+  background: #1CB0F6;
+}
+
+.det-sec-seg.current {
+  background: #DDF4FF;
+  border-color: #1CB0F6;
+}
+
+.det-sec-title {
+  margin: 0 0 10px;
+  font-size: clamp(23px, 5vw, 28px);
+  font-weight: 800;
+  color: #3C3C3C;
+  letter-spacing: -0.015em;
+}
+
+.det-sec-subtitle {
+  margin: 0 auto 22px;
+  max-width: 390px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #777777;
+}
+
+.det-sec-stats-card {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  border: 1.5px solid #E5E5E5;
+  border-radius: 16px;
+  background: #FFFFFF;
+  padding: 16px 10px;
+  margin-top: 22px;
+}
+
+.det-sec-stat-divider {
+  width: 1px;
+  height: 38px;
+  background: #E5E5E5;
+}
+
+.det-sec-stat-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #AFAFAF;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+
+.det-sec-stat-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1CB0F6;
+}
+
+/* Listen and Type */
+.det-mock-lt-wrap {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.det-mock-lt-speaker {
+  width: 96px;
+  height: 96px;
+  border: none;
+  border-radius: 24px;
+  background: #1CB0F6;
+  border-bottom: 5px solid #1899D6;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 auto 14px;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.det-mock-lt-speaker:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.det-mock-lt-speaker:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.det-mock-lt-speaker.playing {
+  box-shadow: 0 0 0 8px rgba(28, 176, 246, 0.18);
+}
+
+.det-mock-replays-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #E8F6FF;
+  color: #1899D6;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+
+.det-mock-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 2px solid #E5E5E5;
+  background: #FAFAFB;
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #3C3C3C;
+  resize: vertical;
+  outline: none;
+  text-align: left;
+}
+
+.det-mock-textarea:focus {
+  border-color: #1CB0F6;
+  background: #FFFFFF;
+}
+
+.det-mock-textarea.lg {
+  min-height: 205px;
+}
+
+/* Interactive Reading (Mock Exam) */
+.det-ir-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.det-ir-option-card {
+  width: 100%;
+  text-align: left;
+  padding: 15px 18px;
+  border-radius: 14px;
+  border: 2px solid #E5E5E5;
+  border-bottom: 4px solid #E5E5E5;
+  background: #FFFFFF;
+  color: #3C3C3C;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.det-ir-option-card.selected {
+  background: #DDF4FF;
+  border-color: #84D8FF;
+  border-bottom-color: #84D8FF;
+  color: #1899D6;
+}
+
+.det-ir-gap-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid #E5E5E5;
+  background: #FAFAFB;
+  color: #AFAFAF;
+  font-weight: 600;
+}
+
+.det-ir-gap-box.filled {
+  background: #DDF4FF;
+  border-color: #84D8FF;
+  color: #1899D6;
+}
+
+.det-ir-hl-preview {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 2px solid #E5E5E5;
+  background: #F4F5F7;
+  color: #AFAFAF;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.det-ir-hl-preview.filled {
+  background: #FFFFFF;
+  color: #3C3C3C;
+  border-color: #D6D6D6;
+}
+
+.det-ir-hl-sent {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 1px 2px;
+  transition: background-color 0.12s ease;
+}
+
+.det-ir-hl-sent:hover {
+  background: #FFF7D6;
+}
+
+.det-ir-hl-sent.highlighted {
+  background: #FFE896;
+}
+
+.det-ir-radio-card {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid #E5E5E5;
+  border-bottom: 4px solid #E5E5E5;
+  background: #FFFFFF;
+  color: #3C3C3C;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.det-ir-radio-card.selected {
+  background: #DDF4FF;
+  border-color: #84D8FF;
+  border-bottom-color: #84D8FF;
+  color: #1899D6;
+}
+
+.det-ir-radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #D6D6D6;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.det-ir-radio-card.selected .det-ir-radio-dot {
+  border-color: #1CB0F6;
+  border-width: 5px;
+}
+
+.det-btn-outline {
+  width: 100%;
+  height: 46px;
+  border: 2px solid #E5E5E5;
+  border-bottom: 4px solid #E5E5E5;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #1CB0F6;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.det-btn-outline-blue {
+  width: 100%;
+  height: 48px;
+  border: 2px solid #E5E5E5;
+  border-bottom: 4px solid #E5E5E5;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #1CB0F6;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Interactive Listening Waveform & Dialogue Bubbles */
+.det-mock-audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 2px solid #E5E5E5;
+  border-radius: 14px;
+  background: #FFFFFF;
+  margin-bottom: 18px;
+}
+
+.det-mock-audio-bar.inline {
+  display: inline-flex;
+  margin-bottom: 0;
+  padding: 10px 14px;
+}
+
+.det-mock-mini-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #1CB0F6;
+  color: #FFFFFF;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.det-mock-mini-play:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.det-mock-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+}
+
+.det-mock-wbar {
+  width: 3.5px;
+  border-radius: 2px;
+  background: #D6DCE5;
+  transition: background-color 0.15s ease;
+}
+
+.det-mock-audio-bar.playing .det-mock-wbar {
+  background: #1CB0F6;
+  animation: detWavePulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes detWavePulse {
+  from { transform: scaleY(0.7); }
+  to { transform: scaleY(1.18); }
+}
+
+.det-mock-sc-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.det-mock-sc-qtitle {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #3C3C3C;
+  margin-bottom: 8px;
+}
+
+.det-mock-sc-line {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid #E5E5E5;
+  background: #FAFAFB;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #3C3C3C;
+}
+
+.det-mock-inline-input {
+  border: none;
+  border-bottom: 2px solid #1CB0F6;
+  background: transparent;
+  padding: 2px 6px;
+  min-width: 130px;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #1899D6;
+  outline: none;
+}
+
+.det-mock-il-history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.det-mock-il-turn-result {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid #E5E5E5;
+  background: #FFFFFF;
+}
+
+.det-mock-il-turn-result.ok {
+  background: #F4FBE9;
+  border-color: #B9EA8C;
+}
+
+.det-mock-il-turn-result.bad {
+  background: #FFF5F5;
+  border-color: #FFCACB;
+}
+
+.det-mock-il-res-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.det-mock-il-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.det-mock-il-badge.ok { background: #58CC02; }
+.det-mock-il-badge.bad { background: #EA2B2B; }
+
+.det-mock-il-chosen {
+  font-size: 15px;
+  font-weight: 600;
+  color: #3C3C3C;
+}
+
+.det-mock-il-chosen.strike {
+  text-decoration: line-through;
+  color: #777777;
+}
+
+.det-mock-il-best {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 15px;
+  color: #3C3C3C;
+}
+
+.det-mock-il-best-lbl {
+  font-size: 13px;
+  font-weight: 800;
+  color: #3C3C3C;
+  margin-bottom: 3px;
+}
+
+.det-mock-il-peer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.det-mock-il-avatar-sm svg {
+  width: 48px;
+  height: 76px;
+}
+
+.det-mock-il-closing {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid #E5E5E5;
+  background: #FFFFFF;
+  font-size: 15px;
+  color: #3C3C3C;
+}
+
+.det-mock-il-complete-note {
+  text-align: center;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #4B4B4B;
+  margin: 10px 0;
+}
+
+/* Writing & Speaking Shared Cards + Dot Wave Equalizer */
+.det-mock-photo-frame {
+  max-width: 340px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #E5E5E5;
+  background: #FAFAFB;
+}
+
+.det-mock-photo-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.det-mock-subtext {
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  color: #4B4B4B;
+}
+
+.det-mock-prompt-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 2px solid #E5E5E5;
+  background: #FFFFFF;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3C3C3C;
+}
+
+.det-mock-prompt-plain {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #4B4B4B;
+}
+
+.det-mock-step-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  color: #AFAFAF;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.det-mock-step-faded {
+  margin-top: 22px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.det-mock-wave-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  min-height: 40px;
+}
+
+.det-dot-wave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+}
+
+.det-dot-bar {
+  width: 5px;
+  height: 8px;
+  border-radius: 999px;
+  background: #1CB0F6;
+  transition: height 0.07s ease;
+}
+
+.det-mock-is-stage {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.det-mock-is-complete {
+  font-size: 18px;
+  font-weight: 800;
+  color: #3C3C3C;
+  margin-bottom: 10px;
+}
+
+.det-mock-is-avatar {
+  display: flex;
+  justify-content: center;
+}
+
+.det-timesup-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: #3C3C3C;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.det-timesup-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #3C3C3C;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Official Score Arc Gauge Screen */
+.det-mock-gauge-screen {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.det-mock-gauge-wrap {
+  position: relative;
+  width: 240px;
+  height: 196px;
+  margin: 0 auto 14px;
+}
+
+.det-mock-gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 18px;
+}
+
+.det-mock-gauge-score {
+  font-size: 38px;
+  font-weight: 800;
+  color: #3C3C3C;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.det-mock-gauge-band {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #4B4B4B;
+  letter-spacing: 0.04em;
+}
+
+.det-mock-gauge-heading {
+  margin: 0 0 28px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #3C3C3C;
+  line-height: 1.35;
+}
+
+.det-mock-equiv-card {
+  border: 1.5px solid #E5E5E5;
+  border-radius: 16px;
+  background: #FFFFFF;
+  overflow: hidden;
+  text-align: left;
+}
+
+.det-mock-equiv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+}
+
+.det-mock-equiv-row + .det-mock-equiv-row {
+  border-top: 1.5px solid #E5E5E5;
+}
+
+.det-mock-equiv-lbl {
+  font-size: 12px;
+  font-weight: 800;
+  color: #777777;
+  letter-spacing: 0.04em;
+}
+
+.det-mock-equiv-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #3C3C3C;
+}
