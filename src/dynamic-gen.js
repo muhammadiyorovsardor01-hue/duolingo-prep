@@ -215,16 +215,25 @@ function shuffle(arr) {
 }
 
 function pickFromCorpus(corpus, difficulty, seenIds = new Set(), usedIds = new Set()) {
-  let pool = corpus.filter((item) => !usedIds.has(item.id) && !seenIds.has(item.id));
-  if (!pool.length) pool = corpus.filter((item) => !usedIds.has(item.id));
-  if (!pool.length) pool = corpus;
+  const isExact = (item) => item.difficulty === difficulty;
+  const isNear = (item) => Math.abs(item.difficulty - difficulty) <= 1;
 
-  const shuffled = shuffle(pool);
-  const exact = shuffled.filter((item) => item.difficulty === difficulty);
-  if (exact.length > 0) return exact[0];
-  const near = shuffled.filter((item) => Math.abs(item.difficulty - difficulty) <= 1);
-  if (near.length > 0) return near[0];
-  return shuffled[0];
+  // Prioritize requested difficulty over unseen filtering so fixed Levels 1..5 stay accurate
+  const tiers = [
+    corpus.filter((item) => isExact(item) && !usedIds.has(item.id) && !seenIds.has(item.id)),
+    corpus.filter((item) => isExact(item) && !usedIds.has(item.id)),
+    corpus.filter((item) => isNear(item) && !usedIds.has(item.id) && !seenIds.has(item.id)),
+    corpus.filter((item) => isNear(item) && !usedIds.has(item.id)),
+    corpus.filter((item) => isExact(item)),
+    corpus.filter((item) => isNear(item)),
+    corpus.filter((item) => !usedIds.has(item.id)),
+    corpus
+  ];
+
+  for (const tier of tiers) {
+    if (tier.length > 0) return shuffle(tier)[0];
+  }
+  return corpus[0];
 }
 
 export function getDynamicFillCount() {

@@ -1956,36 +1956,34 @@ export function pickQuestionFromBank(type, difficulty = 3, usedIds = new Set(), 
   if (!all.length) return null;
 
   const preferReal = typeof options.preferReal === 'boolean' ? options.preferReal : null;
+  const byPolar = (arr) => (preferReal === null ? arr : arr.filter((q) => Boolean(q.isReal) === preferReal));
+  const isExact = (q) => (q.difficulty || 3) === difficulty;
+  const isNear = (q) => Math.abs((q.difficulty || 3) - difficulty) <= 1;
 
-  // Tier 1: neither seen previously nor used in this session
-  let pool = all.filter((q) => !usedIds.has(q.id) && !seenIds.has(q.id));
-  // Tier 2: not used in this session (if entire bank was seen in previous rounds)
-  if (!pool.length) {
-    pool = all.filter((q) => !usedIds.has(q.id));
-  }
-  // Tier 3: fallback to full bank
-  if (!pool.length) {
-    pool = all;
-  }
+  // Prioritize exact difficulty over skipping seenIds so fixed Levels 1..5 never silently downgrade
+  const tiers = [
+    all.filter((q) => isExact(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
+    all.filter((q) => isExact(q) && !usedIds.has(q.id)),
+    all.filter((q) => isNear(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
+    all.filter((q) => isNear(q) && !usedIds.has(q.id)),
+    all.filter((q) => isExact(q)),
+    all.filter((q) => isNear(q)),
+    all.filter((q) => !usedIds.has(q.id)),
+    all
+  ];
 
-  if (preferReal !== null) {
-    const matchingPolar = pool.filter((q) => Boolean(q.isReal) === preferReal);
-    if (matchingPolar.length > 0) {
-      pool = matchingPolar;
+  for (const tier of tiers) {
+    const candidates = byPolar(tier);
+    if (candidates.length > 0) {
+      return shuffleArray(candidates)[0];
     }
   }
-
-  // Shuffle first so selection is never biased toward top-of-array entries
-  const shuffled = shuffleArray(pool);
-  const exactDiff = shuffled.filter((q) => (q.difficulty || 3) === difficulty);
-  if (exactDiff.length > 0) {
-    return exactDiff[Math.floor(Math.random() * exactDiff.length)];
+  for (const tier of tiers) {
+    if (tier.length > 0) {
+      return shuffleArray(tier)[0];
+    }
   }
-  const nearDiff = shuffled.filter((q) => Math.abs((q.difficulty || 3) - difficulty) <= 1);
-  if (nearDiff.length > 0) {
-    return nearDiff[Math.floor(Math.random() * nearDiff.length)];
-  }
-  return shuffled[0];
+  return null;
 }
 
 export function buildReadSelectRound({ count = 15, difficulty = 3, seenIds = new Set(), usedIds = new Set() } = {}) {

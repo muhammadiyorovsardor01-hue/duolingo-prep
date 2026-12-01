@@ -806,6 +806,8 @@ function renderPracticeHub() {
         ${filtered.map((qt) => {
           const stats = state.practiceStats[qt.id];
           const timeLabel = formatShortTimer(qt.durationSec || 60);
+          const diffNames = { '1': 'Level 1 (B1)', '2': 'Level 2 (B1+/B2)', '3': 'Level 3 (B2)', '4': 'Level 4 (C1)', '5': 'Level 5 (C2)' };
+          const activeDiffTag = practiceDifficulty === 'adaptive' ? '' : (diffNames[practiceDifficulty] || '');
           const unitLabel = (qt.id === 'interactive_reading' || qt.id === 'interactive_speaking')
             ? '6 questions'
             : qt.id === 'interactive_listening'
@@ -823,6 +825,7 @@ function renderPracticeHub() {
                 </div>
                 <div class="det-skill-meta">
                   <span>⏱ ${timeLabel} · ${unitLabel}</span>
+                  ${activeDiffTag ? `<span style="color:#1CB0F6;font-weight:700;">· ${activeDiffTag}</span>` : ''}
                   ${stats?.avgScore ? `<span>· DET ~${stats.avgScore}</span>` : ''}
                 </div>
               </div>
@@ -842,6 +845,14 @@ function renderPracticeHub() {
 
   mainEl.querySelector('#prac-diff').addEventListener('change', (e) => {
     practiceDifficulty = e.target.value;
+    const label = e.target.options[e.target.selectedIndex]?.textContent || practiceDifficulty;
+    renderPracticeHub();
+    showToast(
+      practiceDifficulty === 'adaptive'
+        ? (lang === 'uz' ? 'Qiyinlik: Adaptiv (javobingizga qarab o‘zgaradi)' : 'Difficulty: Adaptive')
+        : (lang === 'uz' ? `Qiyinlik tanlandi: ${label} — savollar shu darajada beriladi` : `Difficulty set to ${label}`),
+      'info'
+    );
   });
 
   mainEl.querySelectorAll('[data-filter]').forEach((btn) => {
