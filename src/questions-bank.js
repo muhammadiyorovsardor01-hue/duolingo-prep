@@ -1336,14 +1336,22 @@ const INTERACTIVE_LISTENING_BANK = [
 ];
 
 const PHOTO_PROMPTS = [
-  { id: 'ph1', sceneId: 'coffee_shop', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the image below in detail. Talk about who is in the scene, what they are doing, and the atmosphere.' },
-  { id: 'ph2', sceneId: 'university_library', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the image below in detail. Mention the setting, the people, and the objects on the table.' },
-  { id: 'ph3', sceneId: 'farmers_market', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe this outdoor market scene in detail, including the people, colors, and items for sale.' },
-  { id: 'ph4', sceneId: 'science_lab', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what the researcher is doing and what equipment you see in this laboratory.' },
-  { id: 'ph5', sceneId: 'coastal_bridge', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the scene on the bridge, the weather or time of day, and what the people are doing.' },
-  { id: 'ph6', sceneId: 'family_kitchen', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the kitchen scene and how the two people are working together.' },
-  { id: 'ph7', sceneId: 'mountain_hike', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe this mountain landscape, the hiker, and the mood conveyed by the lighting.' },
-  { id: 'ph8', sceneId: 'train_station', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what is happening on this train platform and who you see waiting.' }
+  { id: 'ph1', sceneId: 'coffee_shop', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the image below in detail. Talk about who is in the scene, what is behind the counter, and the atmosphere.' },
+  { id: 'ph2', sceneId: 'family_kitchen', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the kitchen scene, what the cook is doing, and the equipment you see around him.' },
+  { id: 'ph3', sceneId: 'park_dog', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the dog in the park, its appearance, and what else you notice in the setting.' },
+  { id: 'ph4', sceneId: 'rooftop_city', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what you see on the rooftop terrace and in the surrounding city skyline.' },
+  { id: 'ph5', sceneId: 'university_library', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the students in the library, what they are doing, and what is on the table.' },
+  { id: 'ph6', sceneId: 'farmers_market', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe this outdoor street market, including the people, produce, and buildings behind the stalls.' },
+  { id: 'ph7', sceneId: 'train_station', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what is happening on this railway platform, who is waiting, and the overall mood.' },
+  { id: 'ph8', sceneId: 'science_lab', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what the researcher is doing and what scientific equipment you observe in the laboratory.' },
+  { id: 'ph9', sceneId: 'coastal_bridge', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the bridge, the water reflection, the weather, and the distant skyline.' },
+  { id: 'ph10', sceneId: 'mountain_hike', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the outdoor trail scene, the backpacks in the foreground, and the forest surroundings.' },
+  { id: 'ph11', sceneId: 'street_musician', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the two musicians on stage, their instruments, and the concert setting.' },
+  { id: 'ph12', sceneId: 'office_meeting', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the coworkers in this office meeting, what is on the table, and how they are interacting.' },
+  { id: 'ph13', sceneId: 'harbor_boats', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe this harbor sunset scene, including the pier silhouettes, lighting, and reflections on the water.' },
+  { id: 'ph14', sceneId: 'pottery_workshop', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the artisans in this sunlit workshop, what they are carrying, and how the clay bowls are arranged.' },
+  { id: 'ph15', sceneId: 'snowy_street', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe this snowy evening street scene, contrasting the warm storefront lights with the cold weather and city traffic.' },
+  { id: 'ph16', sceneId: 'botanical_greenhouse', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the architecture and plant life inside this botanical conservatory in rich detail.' }
 ];
 
 const INTERACTIVE_WRITING_BANK = [
@@ -1703,12 +1711,12 @@ export function getBankForType(type) {
     case 'write_photo':
       return PHOTO_PROMPTS.map((q) => {
         const scene = SCENES.find((s) => s.id === q.sceneId) || SCENES[0];
-        return { ...q, type, imageDescription: scene.imageDescription };
+        return { ...q, type, photoUrl: scene.photoUrl || '', imageDescription: scene.imageDescription, sampleAnswer: scene.sampleAnswer || '' };
       });
     case 'speak_photo':
       return PHOTO_PROMPTS.map((q) => {
         const scene = SCENES.find((s) => s.id === q.sceneId) || SCENES[0];
-        return { ...q, type, prompt: q.speakPrompt, imageDescription: scene.imageDescription };
+        return { ...q, type, prompt: q.speakPrompt, photoUrl: scene.photoUrl || '', imageDescription: scene.imageDescription, sampleAnswer: scene.sampleAnswer || '' };
       });
     case 'interactive_writing': return INTERACTIVE_WRITING_BANK.map((q) => ({ ...q, type }));
     case 'read_then_speak': return READ_THEN_SPEAK_BANK.map((q) => ({ ...q, type }));

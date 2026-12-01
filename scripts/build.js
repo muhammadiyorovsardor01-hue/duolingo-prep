@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'dist');
 
 const STATIC_FILES = ['index.html', 'styles.css', 'manifest.json', 'icon.svg'];
-const STATIC_DIRS = ['src'];
+const STATIC_DIRS = ['src', 'assets'];
 
 function copyDir(src, dest) {
   fs.mkdirSync(dest, { recursive: true });

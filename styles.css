@@ -1127,10 +1127,34 @@ button {
   background: var(--surface-subtle);
 }
 
-.scene-frame svg {
+.scene-frame svg,
+.scene-frame img.det-real-photo {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #F1F5F9;
+}
+
+.det-sample-answer-box {
+  margin-top: 14px;
+  background: #E8F9D8;
+  border: 1.5px solid #A3E66E;
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #2D5A0B;
+}
+
+.det-sample-answer-title {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 5px;
+  color: #1F4E06;
+}
+
+.det-sample-answer-body {
+  font-size: 13.8px;
+  line-height: 1.58;
 }
 
 /* Interactive Reading Split Pane */
@@ -4443,19 +4467,37 @@ button {
 }
 
 /* Writing & Speaking Shared Cards + Dot Wave Equalizer */
+.det-mock-photo-split {
+  display: grid;
+  grid-template-columns: minmax(230px, 310px) 1fr;
+  gap: 22px;
+  align-items: stretch;
+  text-align: left;
+}
+
 .det-mock-photo-frame {
   max-width: 340px;
-  margin: 0 auto 18px;
+  margin: 0 auto;
   border-radius: 16px;
   overflow: hidden;
   border: 2px solid #E5E5E5;
-  background: #FAFAFB;
+  background: #F1F5F9;
+  aspect-ratio: 4 / 3;
+  width: 100%;
 }
 
-.det-mock-photo-frame svg {
+.det-mock-photo-frame svg,
+.det-mock-photo-frame img.det-real-photo {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .det-mock-photo-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 .det-mock-subtext {

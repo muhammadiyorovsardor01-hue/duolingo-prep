@@ -1,4 +1,4 @@
-import { getSceneById } from './scenes.js';
+import { getSceneById, renderSceneMedia } from './scenes.js';
 import { speakText, stopSpeaking, unlockSpeech, AudioRecorder } from './speech.js';
 import {
   countWords,
@@ -363,7 +363,7 @@ export function mountQuestionRenderer(container, item, options = {}) {
         <h3 class="det-q-prompt">${lang === 'uz' ? 'Rasmni tasvirlab yozing' : 'Write a description of the image below'}</h3>
         <p class="det-q-hint">${lang === 'uz' ? 'Kamida 2–3 ta aniq va boy gap yozishga harakat qiling (1 daqiqa).' : 'Aim for 2–4 detailed sentences describing people, actions, and setting.'}</p>
         <div class="photo-split">
-          <div class="scene-frame">${scene.svg}</div>
+          <div class="scene-frame det-photo-card">${renderSceneMedia(scene)}</div>
           <div>
             <textarea id="wr-text" class="det-textarea" style="min-height:245px;" placeholder="${lang === 'uz' ? 'Tasvirni ingliz tilida yozing...' : 'Describe the image in English...'}"></textarea>
             <div class="word-counter">
@@ -800,7 +800,7 @@ export function mountQuestionRenderer(container, item, options = {}) {
       promptBlock = `
         <h3 class="det-q-prompt">${lang === 'uz' ? 'Rasm haqida og‘zaki gapiring' : 'Speak about the image below'}</h3>
         <div class="photo-split" style="margin-bottom:16px;">
-          <div class="scene-frame">${scene.svg}</div>
+          <div class="scene-frame det-photo-card">${renderSceneMedia(scene)}</div>
           <div class="card" style="background:var(--bg);">
             <div style="font-weight:700;margin-bottom:8px;">${escapeHtml(item.prompt)}</div>
             <p class="det-q-hint" style="margin:0;">${lang === 'uz' ? 'Kamida 30 soniya, iloji boricha 60–90 soniya gapiring.' : 'Speak for at least 30 seconds (up to 90 seconds).'}</p>
@@ -1366,7 +1366,8 @@ export async function gradeAnyItem({ item, answer, settings = {} }) {
       userSummary: `${wc} words`,
       expected: '120+ DET benchmark',
       aiFeedback,
-      userResponse: text
+      userResponse: text,
+      sampleAnswer: item.sampleAnswer || ''
     };
   }
 
@@ -1427,7 +1428,8 @@ export async function gradeAnyItem({ item, answer, settings = {} }) {
       userSummary: `${Math.round(rec.durationSec || 0)}s audio`,
       expected: type === 'read_aloud' ? item.sentence : '120+ DET benchmark',
       aiFeedback,
-      audioUrl: rec.objectUrl || ''
+      audioUrl: rec.objectUrl || '',
+      sampleAnswer: item.sampleAnswer || ''
     };
   }
 
@@ -1853,6 +1855,12 @@ export function renderFeedbackCard({ item, result, lang = 'uz', onSaveMistake })
             </div>
           `;
         })()}
+        ${result.sampleAnswer ? `
+          <div class="det-sample-answer-box">
+            <div class="det-sample-answer-title">✓ ${lang === 'uz' ? 'Namuna javob (Review sample answer):' : 'Review sample answer:'}</div>
+            <div class="det-sample-answer-body">${escapeHtml(result.sampleAnswer)}</div>
+          </div>
+        ` : ''}
         ${fb.upgradedVersion || fb.modelAnswer ? `
           <div style="margin-top:14px;background:var(--green-soft);border:1px solid #B7E8C7;border-radius:12px;padding:14px;">
             <div style="font-size:12px;font-weight:800;color:#187A38;margin-bottom:6px;">★ 140+ BAND MODEL RESPONSE</div>

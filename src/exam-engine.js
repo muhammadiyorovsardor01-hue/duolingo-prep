@@ -1,5 +1,5 @@
 import { getQuestionTypeMeta, getBankCapacity, pickQuestionFromBank } from './questions-bank.js';
-import { getSceneById } from './scenes.js';
+import { getSceneById, renderSceneMedia } from './scenes.js';
 import { mountQuestionRenderer, gradeAnyItem, renderFeedbackCard, renderScoringGuideHtml, escapeHtml } from './renderers.js';
 import {
   computeSubscores,
@@ -1972,10 +1972,12 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
 
       stageEl.className = 'det-mock-stage';
       stageEl.innerHTML = `
-        <div class="det-fb-wrap">
-          <h3 class="det-fb-prompt" style="margin-bottom:16px;">Write a description of the image below for 1 minute</h3>
-          <div class="det-mock-photo-frame">${scene.svg}</div>
-          <textarea id="wp-text" class="det-mock-textarea lg" placeholder="Your response"></textarea>
+        <div class="det-fb-wrap" style="max-width:780px;">
+          <h3 class="det-fb-prompt" style="margin-bottom:20px;">Write a description of the image below for 1 minute</h3>
+          <div class="det-mock-photo-split">
+            <div class="det-mock-photo-frame">${renderSceneMedia(scene)}</div>
+            <textarea id="wp-text" class="det-mock-textarea lg" placeholder="Your response" style="min-height:240px;"></textarea>
+          </div>
         </div>
       `;
       const ta = stageEl.querySelector('#wp-text');
@@ -2134,7 +2136,7 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
 
       const scene = isPhoto ? getSceneById(item.sceneId) : null;
       const promptHtml = isPhoto
-        ? `<div class="det-mock-photo-frame">${scene.svg}</div>`
+        ? `<div class="det-mock-photo-frame" style="margin:0 auto 18px;">${renderSceneMedia(scene)}</div>`
         : `
           <div class="det-mock-prompt-card">
             <div style="font-weight:700;margin-bottom:${item.bullets?.length ? '8px' : '0'};">${escapeHtml(item.prompt)}</div>
