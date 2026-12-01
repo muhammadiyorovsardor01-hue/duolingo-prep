@@ -24,6 +24,31 @@ const UNCOUNTABLE_FIXES = {
   staffs: 'staff'
 };
 
+const COMMON_TYPO_FIXES = {
+  tha: 'the',
+  teh: 'the',
+  hte: 'the',
+  taht: 'that',
+  adn: 'and',
+  nad: 'and',
+  becuase: 'because',
+  becouse: 'because',
+  alot: 'a lot',
+  wich: 'which',
+  whith: 'with',
+  thier: 'their',
+  recieve: 'receive',
+  definately: 'definitely',
+  seperate: 'separate',
+  untill: 'until',
+  tommorow: 'tomorrow',
+  enviroment: 'environment',
+  goverment: 'government',
+  freind: 'friend',
+  peopel: 'people',
+  studnet: 'student'
+};
+
 function matchCasing(template, word) {
   if (!template) return word;
   if (template === template.toUpperCase()) return word.toUpperCase();
@@ -37,6 +62,9 @@ function pickSmartReplacement(original, replacements = []) {
   const lower = String(original || '').toLowerCase();
   if (Object.prototype.hasOwnProperty.call(UNCOUNTABLE_FIXES, lower)) {
     return { value: matchCasing(original, UNCOUNTABLE_FIXES[lower]), isUncountable: true };
+  }
+  if (Object.prototype.hasOwnProperty.call(COMMON_TYPO_FIXES, lower)) {
+    return { value: matchCasing(original, COMMON_TYPO_FIXES[lower]), isUncountable: false };
   }
 
   const values = (replacements || [])
@@ -86,25 +114,42 @@ function formatCorrectionExplanation(match, original, corrected, isUncountable, 
     return fullMsg || shortMsg || 'Grammar/spelling suggestion';
   }
 
+  if (ruleId === 'I_LOWERCASE' || /\bpronoun\s+["'“‘]?i["'”’]?\b/i.test(fullMsg) || (original === 'i' && corrected === 'I')) {
+    return '"I" olmoshi doimo bosh harf bilan yozilishi kerak.';
+  }
   if (ruleId.includes('UPPERCASE_SENTENCE_START') || /capital/i.test(shortMsg)) {
     return 'Gap bosh harf bilan boshlanishi kerak.';
+  }
+  if (ruleId.includes('COMMA_COMPOUND_SENTENCE') || (catId === 'PUNCTUATION' || /comma|punct/i.test(`${ruleId} ${shortMsg}`))) {
+    return /^[,.;:!?]/.test(corrected)
+      ? `Qo‘shma gapda bog‘lovchidan oldin vergul qo‘yilishi kerak ("${corrected}").`
+      : 'Tinish belgisi qo‘yilishiga e’tibor bering.';
+  }
+  if (catId === 'COLLOQUIALISMS' || /informal|colloquial|slang/i.test(`${ruleId} ${fullMsg} ${shortMsg}`)) {
+    return `Norasmiy so‘z — akademik yozuvda "${corrected}" shaklini ishlating.`;
   }
   if (ruleId.includes('EN_A_VS_AN') || /article/i.test(shortMsg)) {
     return /^an$/i.test(corrected)
       ? 'Unli tovush bilan boshlanadigan so‘zdan oldin "an" ishlatiladi.'
       : 'Undosh tovush bilan boshlanadigan so‘zdan oldin "a" ishlatiladi.';
   }
-  if (ruleId.includes('COMPOUND') || catId === 'COMPOUNDING' || /compound/i.test(shortMsg)) {
+  if (
+    ((ruleId.includes('COMPOUND') && !/SENTENCE|COMMA/.test(ruleId)) || catId === 'COMPOUNDING' || /compound/i.test(shortMsg)) &&
+    !/^[,.;:!?]/.test(corrected)
+  ) {
     return `Qo‘shma so‘z chiziqcha yoki qo‘shib yozilishi kerak ("${corrected}").`;
   }
-  if (ruleId.includes('MORFOLOGIK') || /typo|spelling/i.test(shortMsg)) {
+  if (ruleId.includes('MORFOLOGIK') || catId === 'TYPOS' || /typo|spelling/i.test(shortMsg)) {
     return `Imlo xatosi — to‘g‘ri shakli: "${corrected}".`;
   }
-  if (/agreement|plural|singular|verb/i.test(`${ruleId} ${fullMsg}`)) {
-    return `Ega va kesim (birlik/ko‘plik) moslashuvini to‘g‘rilang: "${corrected}".`;
+  if (ruleId.includes('WORD_REPEAT') || /repeat|duplicat/i.test(`${ruleId} ${shortMsg}`)) {
+    return `So‘z takrorlanib qolgan — to‘g‘risi: "${corrected}".`;
   }
-  if (catId === 'PUNCTUATION' || /comma|punct/i.test(`${ruleId} ${shortMsg}`)) {
-    return 'Tinish belgisi qo‘yilishiga e’tibor bering.';
+  if (/APOSTROPHE|CONTRACTION/i.test(ruleId) || /apostrophe|contraction/i.test(shortMsg)) {
+    return `Apostrof ishlatilishini tekshiring: "${corrected}".`;
+  }
+  if (/agreement|plural|singular|verb|tense|subject/i.test(`${ruleId} ${fullMsg}`)) {
+    return `Ega-kesim moslashuvi yoki zamon shaklini to‘g‘rilang: "${corrected}".`;
   }
   if (ruleId.includes('CONFUSED_WORDS') || /confus/i.test(shortMsg)) {
     return `Ma’nosiga mos so‘zni tanlang: "${corrected}".`;
@@ -112,9 +157,11 @@ function formatCorrectionExplanation(match, original, corrected, isUncountable, 
   if (/preposition/i.test(`${ruleId} ${fullMsg}`)) {
     return `Predlog noto‘g‘ri tanlangan — to‘g‘risi: "${corrected}".`;
   }
+  if (/REDUNDANCY|STYLE/i.test(`${ruleId} ${catId}`)) {
+    return `Yaxshiroq akademik variant: "${corrected}".`;
+  }
 
-  const fallback = fullMsg || shortMsg || `To‘g‘ri shakli: "${corrected}"`;
-  return fallback.length > 140 ? `${fallback.slice(0, 137)}...` : fallback;
+  return `Grammatik yoki uslubiy tuzatish — to‘g‘risi: "${corrected}".`;
 }
 
 const AWL_WORDS = new Set([
@@ -388,7 +435,7 @@ export async function checkGrammarLanguageTool(text, { lang = 'uz' } = {}) {
     correctedText = correctedText.slice(0, m.offset) + m.corrected + correctedText.slice(m.offset + m.length);
     lastStart = m.offset;
   }
-  correctedText = correctedText.replace(/[ \t]{2,}/g, ' ').trim();
+  correctedText = correctedText.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:!?])/g, '$1').trim();
 
   const spellingErrors = usable.filter((u) => u.ruleCategory === 'spelling').length;
   const punctuationErrors = usable.filter((u) => u.ruleCategory === 'punctuation').length;

@@ -1838,10 +1838,14 @@ export function renderFeedbackCard({ item, result, lang = 'uz', onSaveMistake })
               <div style="font-weight:800;margin-bottom:8px;">${lang === 'uz' ? 'Tuzatishlar va yaxshilash' : 'Corrections & Upgrades'}</div>
               ${validFixes.map((c) => {
                 const ctxBefore = c.contextBefore ? `<span class="corr-ctx">${escapeHtml(c.contextBefore)}</span>` : '';
+                const rawBeforeNew = /^[.,;:!?]/.test(c.corrected || '')
+                  ? String(c.contextBefore || '').replace(/\s+$/, '')
+                  : c.contextBefore;
+                const ctxBeforeNew = rawBeforeNew ? `<span class="corr-ctx">${escapeHtml(rawBeforeNew)}</span>` : '';
                 const ctxAfter = c.contextAfter ? `<span class="corr-ctx">${escapeHtml(c.contextAfter)}</span>` : '';
                 return `
                   <div class="correction-item">
-                    <div>${ctxBefore}<span class="corr-old">${escapeHtml(c.original)}</span>${ctxAfter}<span class="corr-arrow">→</span>${ctxBefore}<span class="corr-new">${escapeHtml(c.corrected)}</span>${ctxAfter}</div>
+                    <div>${ctxBefore}<span class="corr-old">${escapeHtml(c.original)}</span>${ctxAfter}<span class="corr-arrow">→</span>${ctxBeforeNew}<span class="corr-new">${escapeHtml(c.corrected)}</span>${ctxAfter}</div>
                     ${c.explanation ? `<div style="color:var(--ink-muted);font-size:12.5px;margin-top:4px;">${escapeHtml(c.explanation)}</div>` : ''}
                   </div>
                 `;
