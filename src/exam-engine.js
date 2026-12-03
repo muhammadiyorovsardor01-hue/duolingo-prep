@@ -1,4 +1,4 @@
-import { getQuestionTypeMeta, getBankCapacity, pickQuestionFromBank } from './questions-bank.js';
+import { getQuestionTypeMeta, getBankCapacity, pickQuestionFromBank, shuffleArray } from './questions-bank.js';
 import { getSceneById, renderSceneMedia } from './scenes.js';
 import { mountQuestionRenderer, gradeAnyItem, renderFeedbackCard, renderScoringGuideHtml, escapeHtml } from './renderers.js';
 import {
@@ -330,11 +330,13 @@ function getAvatarSvg(variant = 0) {
 
 /** Smooth 60fps drift-free countdown timer supporting pause, resume, reset, and background-tab expiration. */
 function createMockTimer({ totalSec, urgentSec = 3, onTick, onExpire }) {
+  let activeUrgentSec = urgentSec;
   let totalMs = Math.max(1000, Number(totalSec) * 1000);
   let remainingMs = totalMs;
   let lastTs = performance.now();
   let paused = false;
-  let stopped = false;
+  let expired = false;
+  let destroyed = false;
   let rafId = 0;
   let fallbackId = 0;
 
@@ -351,14 +353,14 @@ function createMockTimer({ totalSec, urgentSec = 3, onTick, onExpire }) {
       elapsedMs: totalMs - remainingMs,
       remainingMs,
       pct,
-      isWarn: pct <= 25 && displaySec > urgentSec,
-      isUrgent: displaySec <= urgentSec
+      isWarn: pct <= 25 && displaySec > activeUrgentSec,
+      isUrgent: displaySec <= activeUrgentSec
     });
   };
 
   const scheduleNext = () => {
     clearScheduled();
-    if (stopped || paused) return;
+    if (destroyed || expired || paused) return;
     if (typeof document !== 'undefined' && document.hidden) {
       fallbackId = setTimeout(step, Math.max(20, Math.min(250, remainingMs)));
     } else {
@@ -368,13 +370,13 @@ function createMockTimer({ totalSec, urgentSec = 3, onTick, onExpire }) {
   };
 
   const step = () => {
-    if (stopped || paused) return;
+    if (destroyed || expired || paused) return;
     const now = performance.now();
     remainingMs = Math.max(0, remainingMs - (now - lastTs));
     lastTs = now;
     emit();
     if (remainingMs <= 0) {
-      stopped = true;
+      expired = true;
       clearScheduled();
       onExpire?.();
       return;
@@ -387,24 +389,34 @@ function createMockTimer({ totalSec, urgentSec = 3, onTick, onExpire }) {
 
   return {
     pause() {
-      if (!stopped && !paused) {
+      if (!destroyed && !expired && !paused) {
         remainingMs = Math.max(0, remainingMs - (performance.now() - lastTs));
         paused = true;
         clearScheduled();
       }
     },
     resume() {
-      if (!stopped && paused) {
+      if (!destroyed && !expired && paused) {
         lastTs = performance.now();
         paused = false;
         emit();
         scheduleNext();
       }
     },
-    reset(newTotalSec, { startPaused = false } = {}) {
-      if (stopped) return;
-      totalMs = Math.max(1000, Number(newTotalSec) * 1000);
-      remainingMs = totalMs;
+    reset(newTotalSec, { startPaused = false, urgentSec: nextUrgent } = {}) {
+      if (destroyed) return;
+      expired = false;
+      if (typeof nextUrgent === 'number') {
+        activeUrgentSec = nextUrgent;
+      }
+      const secNum = Number(newTotalSec) || 0;
+      if (secNum <= 0 && startPaused) {
+        totalMs = 1000;
+        remainingMs = 0;
+      } else {
+        totalMs = Math.max(1000, secNum * 1000);
+        remainingMs = totalMs;
+      }
       lastTs = performance.now();
       paused = Boolean(startPaused);
       clearScheduled();
@@ -412,11 +424,11 @@ function createMockTimer({ totalSec, urgentSec = 3, onTick, onExpire }) {
       if (!paused) scheduleNext();
     },
     stop() {
-      stopped = true;
+      destroyed = true;
       clearScheduled();
     },
     getRemainingMs() {
-      if (!paused && !stopped) {
+      if (!paused && !expired && !destroyed) {
         return Math.max(0, remainingMs - (performance.now() - lastTs));
       }
       return remainingMs;
@@ -1607,14 +1619,16 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
     function renderMockInteractiveListening(item) {
       const scenarioQs = item.scenarioQuestions || [];
       const maxTurns = mode === 'express' ? Math.min(3, (item.turns || []).length) : (item.turns || []).length;
-      const turns = (item.turns || []).slice(0, maxTurns);
+      const turns = (item.turns || []).slice(0, maxTurns).map((t) => ({
+        ...t,
+        shuffledOptions: shuffleArray(t.options || [])
+      }));
       const scenarioAnswers = new Array(scenarioQs.length).fill('');
       const turnChoices = [];
       let summaryText = '';
 
       let phase = 'scenario'; // 'scenario' | 'turns' | 'summary'
       let turnIdx = 0;
-      let turnFeedbackShown = false;
       let isPlayingAudio = false;
       let scenarioPlays = 0;
       let turnPlays = 0;
@@ -1625,6 +1639,10 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
       const updateListeningSub = () => {
         if (phase === 'summary') {
           setHeaderSubLabel('to write', '');
+          return;
+        }
+        if (phase === 'turns' && turnIdx >= turns.length) {
+          setHeaderSubLabel('to continue', '');
           return;
         }
         const rem = phase === 'scenario'
@@ -1744,7 +1762,7 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         const avatarSvg = getAvatarSvg(1);
 
         const chatItemsHtml = [];
-        for (let i = 0; i < Math.min(turnIdx + (turnFeedbackShown ? 1 : 0), turns.length); i++) {
+        for (let i = 0; i < Math.min(turnIdx, turns.length); i++) {
           const tObj = turns[i];
           const chosen = turnChoices[i];
           const ok = chosen === tObj.correct;
@@ -1764,23 +1782,6 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
               </div>
             `);
           }
-          // After grading turn i, show peer reply bubble (audio or completion)
-          if (i < turnIdx || turnFeedbackShown) {
-            const nextAudio = i + 1 < turns.length ? turns[i + 1].audioText : '';
-            if (nextAudio && i === turns.length - 1) {
-              // Handled by completed note
-            } else if (nextAudio && i === turnIdx && turnFeedbackShown) {
-              chatItemsHtml.push(`
-                <div class="det-mock-il-peer-row">
-                  <div class="det-mock-il-avatar-sm">${avatarSvg}</div>
-                  <div class="det-mock-audio-bar inline" id="il-peer-audio">
-                    <button type="button" id="il-peer-play" class="det-mock-mini-play">▶</button>
-                    ${getWaveformSvg(18)}
-                  </div>
-                </div>
-              `);
-            }
-          }
         }
 
         if (completedChat) {
@@ -1797,17 +1798,17 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         stageEl.innerHTML = `
           <div class="det-fb-wrap">
             ${chatItemsHtml.length ? `<div class="det-mock-il-history">${chatItemsHtml.join('')}</div>` : ''}
-            ${!completedChat && !turnFeedbackShown ? `
+            ${!completedChat && currentTurn ? `
               <div class="det-mock-il-peer-row" style="margin-bottom:14px;">
                 <div class="det-mock-il-avatar-sm">${avatarSvg}</div>
-                <div class="det-mock-audio-bar inline" id="il-turn0-audio">
-                  <button type="button" id="il-turn0-play" class="det-mock-mini-play">▶</button>
+                <div class="det-mock-audio-bar inline" id="il-turn-audio">
+                  <button type="button" id="il-turn-play" class="det-mock-mini-play">▶</button>
                   ${getWaveformSvg(18)}
                 </div>
               </div>
               <h3 class="det-fb-prompt" style="margin-bottom:14px;">Select the best response</h3>
               <div class="det-ir-options-list">
-                ${(currentTurn.options || []).map((opt, idx) => `
+                ${(currentTurn.shuffledOptions || []).map((opt, idx) => `
                   <button type="button" class="det-ir-radio-card ${turnChoices[turnIdx] === opt ? 'selected' : ''}" data-il-opt="${idx}">
                     <span class="det-ir-radio-dot"></span>
                     <span>${escapeHtml(opt)}</span>
@@ -1847,62 +1848,38 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         let localAuto = null;
         if (completedChat) {
           footInnerEl.innerHTML = '<button type="button" id="il-done-chat" class="det-btn-blue">CONTINUE</button>';
+          if (item.closingAudio) {
+            localAuto = setTimeout(() => playTurnPrompt(item.closingAudio, null, null), 260);
+          }
           footInnerEl.querySelector('#il-done-chat').addEventListener('click', () => {
             stopSpeaking();
+            isPlayingAudio = false;
             renderSummaryPhase();
           });
-        } else if (turnFeedbackShown) {
-          const nextTurnObj = turns[turnIdx + 1];
-          const peerPlayBtn = stageEl.querySelector('#il-peer-play');
-          const peerBar = stageEl.querySelector('#il-peer-audio');
-          footInnerEl.innerHTML = '<button type="button" id="il-next-turn" class="det-btn-blue">CONTINUE</button>';
-          const nextBtn = footInnerEl.querySelector('#il-next-turn');
-
-          if (nextTurnObj) {
-            turnPlays = 0;
-            peerPlayBtn?.addEventListener('click', () => { unlockSpeech(); playTurnPrompt(nextTurnObj.audioText, peerPlayBtn, peerBar); });
-            localAuto = setTimeout(() => playTurnPrompt(nextTurnObj.audioText, peerPlayBtn, peerBar), 240);
-          }
-
-          nextBtn.addEventListener('click', () => {
-            stopSpeaking();
-            isPlayingAudio = false;
-            turnFeedbackShown = false;
-            turnIdx += 1;
-            turnPlays = 0;
-            renderTurnsPhase();
-          });
-        } else {
+        } else if (currentTurn) {
           footInnerEl.innerHTML = '<button type="button" id="il-turn-submit" class="det-btn-blue" disabled>SUBMIT</button>';
           const subBtn = footInnerEl.querySelector('#il-turn-submit');
 
-          const t0Btn = stageEl.querySelector('#il-turn0-play');
-          const t0Bar = stageEl.querySelector('#il-turn0-audio');
-          t0Btn?.addEventListener('click', () => { unlockSpeech(); playTurnPrompt(currentTurn.audioText, t0Btn, t0Bar); });
-          if (turnIdx === 0) {
-            localAuto = setTimeout(() => playTurnPrompt(currentTurn.audioText, t0Btn, t0Bar), 200);
-          }
+          const turnPlayBtn = stageEl.querySelector('#il-turn-play');
+          const turnBar = stageEl.querySelector('#il-turn-audio');
+          turnPlayBtn?.addEventListener('click', () => { unlockSpeech(); playTurnPrompt(currentTurn.audioText, turnPlayBtn, turnBar); });
+          localAuto = setTimeout(() => playTurnPrompt(currentTurn.audioText, turnPlayBtn, turnBar), turnIdx === 0 ? 220 : 450);
 
           stageEl.querySelectorAll('[data-il-opt]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              turnChoices[turnIdx] = currentTurn.options[Number(btn.dataset.ilOpt)];
+              turnChoices[turnIdx] = currentTurn.shuffledOptions[Number(btn.dataset.ilOpt)];
               stageEl.querySelectorAll('[data-il-opt]').forEach((b) => b.classList.toggle('selected', b === btn));
               subBtn.disabled = false;
             });
           });
 
           subBtn.addEventListener('click', () => {
+            if (!turnChoices[turnIdx]) return;
             stopSpeaking();
             isPlayingAudio = false;
-            if (turnIdx + 1 >= turns.length) {
-              // Last turn: show final inline check + completion message
-              turnIdx += 1;
-              turnFeedbackShown = false;
-              renderTurnsPhase();
-            } else {
-              turnFeedbackShown = true;
-              renderTurnsPhase();
-            }
+            turnIdx += 1;
+            turnPlays = 0;
+            renderTurnsPhase();
           });
         }
 
