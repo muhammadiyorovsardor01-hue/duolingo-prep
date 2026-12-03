@@ -1656,7 +1656,7 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         if (disposed || sessionEnded) return;
         disposed = true;
         phaseCleanup();
-        recordAndAdvance(item, { scenarioAnswers, turnChoices, summaryText }, {
+        recordAndAdvance(item, { scenarioAnswers, turnChoices, summaryText, expectedTurns: turns.length }, {
           delayMs: timedOut ? 650 : 180,
           showTimesUp: timedOut
         });
@@ -1822,7 +1822,7 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         footEl.classList.remove('hidden');
 
         const playTurnPrompt = (audioText, playBtn, barEl) => {
-          if (disposed || !audioText || turnPlays >= 2) return;
+          if (disposed || isPlayingAudio || !audioText || turnPlays >= 2) return;
           isPlayingAudio = true;
           if (playBtn) { playBtn.disabled = true; playBtn.textContent = '⏸'; }
           barEl?.classList.add('playing');
@@ -1918,7 +1918,8 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         activeTaskTimer.reset(75, { startPaused: false });
       };
 
-      renderScenarioPhase();
+      if (scenarioQs.length > 0) renderScenarioPhase();
+      else renderTurnsPhase();
       activeTaskCleanup = () => {
         disposed = true;
         phaseCleanup();
@@ -2194,9 +2195,9 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
               if (!disposed) updateDotWave(waveEl, lvl);
             }
           });
-          if (disposed) { recorder.abort(); return; }
+          if (disposed || done) { recorder.abort(); return; }
         } catch (err) {
-          if (disposed) return;
+          if (disposed || done) return;
           micError = err?.message || 'Microphone access blocked.';
           phase = 'fallback';
           stageEl.innerHTML = `
@@ -2283,14 +2284,14 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         disposed = true;
         const combinedTranscript = turnAnswers.map((tA) => tA.transcript).filter(Boolean).join(' ');
         const totalDurationSec = turnAnswers.reduce((s, tA) => s + (tA.durationSec || 0), 0);
-        recordAndAdvance(item, { turns: turnAnswers, combinedTranscript, totalDurationSec }, { delayMs: 140 });
+        recordAndAdvance(item, { turns: turnAnswers, combinedTranscript, totalDurationSec, expectedTurns: turns.length }, { delayMs: 140 });
       };
 
       const renderStage = () => {
         if (disposed || sessionEnded) return;
-        setHeaderSubLabel('to speak', '');
 
         if (phase === 'done' || turnIdx >= turns.length) {
+          setHeaderSubLabel('to continue', '');
           stageEl.className = 'det-mock-stage centered';
           stageEl.innerHTML = `
             <div class="det-mock-is-stage">
@@ -2312,6 +2313,7 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
           ? 'Record your answer'
           : (phase === 'blocked' ? 'Tap play to hear the question' : 'Listen to the question');
 
+        setHeaderSubLabel('to speak', '');
         stageEl.className = 'det-mock-stage centered';
         stageEl.innerHTML = `
           <div class="det-mock-is-stage">
@@ -2388,6 +2390,7 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         turnIdx += 1;
         if (turnIdx >= turns.length) {
           phase = 'done';
+          activeTaskTimer.reset(0, { startPaused: true });
           renderStage();
         } else {
           playCurrentQuestion();
@@ -2396,6 +2399,7 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
 
       const startTurnRecording = async () => {
         if (disposed || phase === 'recording' || phase === 'done') return;
+        const myIdx = turnIdx;
         phase = 'recording';
         activeTaskTimer.reset(turnDurationSec, { startPaused: false });
         renderStage();
@@ -2404,9 +2408,9 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
           await recorder.start({
             onLevel: (lvl) => { if (!disposed) updateDotWave(waveEl, lvl); }
           });
-          if (disposed) { recorder.abort(); return; }
+          if (disposed || phase !== 'recording' || myIdx !== turnIdx) { recorder.abort(); return; }
         } catch {
-          if (disposed) return;
+          if (disposed || myIdx !== turnIdx) return;
           phase = 'fallback';
           renderStage();
         }
@@ -2453,10 +2457,18 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
         onExpire: () => {
           if (phase === 'recording') submitTurn();
           else if (phase === 'fallback') {
-            turnAnswers.push({ question: turns[turnIdx].audioText, transcript: '', durationSec: 0, objectUrl: '', base64: '', mimeType: '' });
+            const fbText = stageEl.querySelector('#is-fb-ta')?.value.trim() || '';
+            const words = countWords(fbText);
+            const fbSec = words > 0 ? Math.max(6, Math.min(turnDurationSec, Math.round((words / 130) * 60))) : 0;
+            turnAnswers.push({ question: turns[turnIdx].audioText, transcript: fbText, durationSec: fbSec, objectUrl: '', base64: '', mimeType: '' });
             turnIdx += 1;
-            if (turnIdx >= turns.length) { phase = 'done'; renderStage(); }
-            else playCurrentQuestion();
+            if (turnIdx >= turns.length) {
+              phase = 'done';
+              activeTaskTimer.reset(0, { startPaused: true });
+              renderStage();
+            } else {
+              playCurrentQuestion();
+            }
           }
         }
       });
@@ -2566,7 +2578,19 @@ export function launchMockExamFlow({ container, mainEl, topNavEl, mode = 'expres
       const gradedItems = [];
       for (let i = 0; i < collectedResponses.length; i++) {
         const entry = collectedResponses[i];
-        const res = entry.preGraded || (await gradeAnyItem({ item: entry.item, answer: entry.answer, settings }));
+        let res;
+        try {
+          res = entry.preGraded || (await gradeAnyItem({ item: entry.item, answer: entry.answer, settings }));
+        } catch {
+          res = {
+            type: entry.item.type,
+            detScore: 80,
+            pctScore: 47,
+            correct: false,
+            userSummary: 'Submitted',
+            expected: ''
+          };
+        }
         gradedItems.push({ item: entry.item, result: res });
 
         if (!res.correct && ['read_select', 'fill_blanks', 'read_complete', 'listen_type'].includes(entry.item.type)) {

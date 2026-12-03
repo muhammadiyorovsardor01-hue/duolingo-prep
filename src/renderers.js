@@ -1312,7 +1312,7 @@ export async function gradeAnyItem({ item, answer, settings = {} }) {
       }
     }
 
-    const base = gradeInteractiveListening(item, turnChoices, summaryDetScore, answer?.scenarioAnswers || null);
+    const base = gradeInteractiveListening(item, turnChoices, summaryDetScore, answer?.scenarioAnswers || null, answer?.expectedTurns || null);
     return { ...base, aiFeedback: aiSummaryEval, summaryText };
   }
 
@@ -1435,7 +1435,9 @@ export async function gradeAnyItem({ item, answer, settings = {} }) {
 
   if (type === 'interactive_speaking') {
     const turns = Array.isArray(answer?.turns) ? answer.turns : [];
-    const totalTurns = Array.isArray(item.turns) ? item.turns.length : turns.length;
+    const totalTurns = Number(answer?.expectedTurns) > 0
+      ? Number(answer.expectedTurns)
+      : (Array.isArray(item.turns) ? item.turns.length : turns.length);
     const answeredTurns = turns.filter((tA) => (tA.durationSec || 0) > 0 || (tA.transcript || '').trim()).length;
     const totalDurationSec = turns.reduce((sum, tA) => sum + (Number(tA.durationSec) || 0), 0);
     const combinedTranscript = turns.map((tA) => tA.transcript).filter(Boolean).join(' ').trim();

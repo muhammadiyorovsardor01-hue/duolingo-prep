@@ -498,8 +498,11 @@ export function gradeInteractiveReading(item, stageAnswers = {}) {
   };
 }
 
-export function gradeInteractiveListening(item, turnChoices = [], summaryDetScore = null, scenarioAnswers = null) {
-  const turns = item.turns || [];
+export function gradeInteractiveListening(item, turnChoices = [], summaryDetScore = null, scenarioAnswers = null, expectedTurns = null) {
+  const allTurns = item.turns || [];
+  const turns = Number.isFinite(expectedTurns) && expectedTurns > 0
+    ? allTurns.slice(0, expectedTurns)
+    : allTurns;
   let hits = 0;
   const turnDetails = turns.map((turn, idx) => {
     const chosen = turnChoices[idx];

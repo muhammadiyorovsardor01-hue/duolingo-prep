@@ -1706,8 +1706,24 @@ export function getBankForType(type) {
     case 'read_complete': return READ_COMPLETE_BANK.map((q) => ({ ...q, type }));
     case 'listen_type': return LISTEN_TYPE_BANK.map((q) => ({ ...q, type }));
     case 'read_aloud': return READ_ALOUD_BANK.map((q) => ({ ...q, type }));
-    case 'interactive_reading': return INTERACTIVE_READING_BANK.map((q) => ({ ...q, type }));
-    case 'interactive_listening': return INTERACTIVE_LISTENING_BANK.map((q) => ({ ...q, type }));
+    case 'interactive_reading':
+      return INTERACTIVE_READING_BANK.map((q) => ({
+        ...q,
+        type,
+        stage1: q.stage1 ? {
+          ...q.stage1,
+          blanks: (q.stage1.blanks || []).map((b) => ({ ...b, options: shuffleArray(b.options || []) }))
+        } : q.stage1,
+        stage2: q.stage2 ? { ...q.stage2, options: shuffleArray(q.stage2.options || []) } : q.stage2,
+        stage4: q.stage4 ? { ...q.stage4, options: shuffleArray(q.stage4.options || []) } : q.stage4,
+        stage5: q.stage5 ? { ...q.stage5, options: shuffleArray(q.stage5.options || []) } : q.stage5
+      }));
+    case 'interactive_listening':
+      return INTERACTIVE_LISTENING_BANK.map((q) => ({
+        ...q,
+        type,
+        turns: (q.turns || []).map((t) => ({ ...t, options: shuffleArray(t.options || []) }))
+      }));
     case 'write_photo':
       return PHOTO_PROMPTS.map((q) => {
         const scene = SCENES.find((s) => s.id === q.sceneId) || SCENES[0];
