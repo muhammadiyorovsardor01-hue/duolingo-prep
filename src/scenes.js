@@ -118,6 +118,104 @@ export const SCENES = [
     photoUrl: 'assets/photos/botanical_greenhouse.jpg',
     imageDescription: 'Inside a grand arched glass conservatory, dense tropical foliage, wide-leaved banana plants, and small yellow and white blossoms fill garden beds framed by ivy-covered red brick walls. Green hanging baskets suspend from the white curved metal roof structure while a curving brick path invites visitors through the bright botanical garden.',
     sampleAnswer: 'Inside a bright glass conservatory, lush tropical plants and flowering shrubs grow along a curving red-brick walkway. Hanging baskets of trailing greenery are suspended from the arched white glass ceiling above ivy-draped brick walls. Abundant natural daylight pours through the roof, highlighting the peaceful indoor botanical garden.'
+  },
+  {
+    id: 'beach_sunset',
+    title: 'Sunset Ocean Shoreline',
+    photoUrl: 'assets/photos/beach_sunset.jpg',
+    imageDescription: 'Three silhouetted people walk casually along the wet sand at the water edge as rolling ocean waves break along the shore. Above the horizon, dark storm clouds glow bright orange and golden yellow from the setting sun.',
+    sampleAnswer: 'In the photo, three silhouetted people walk along the damp shoreline beside rolling ocean waves at sunset. Warm orange light breaks through dark gray clouds along the horizon, illuminating the calm wet sand beneath their feet. A lone seabird rests near the water edge, adding to the peaceful coastal mood.'
+  },
+  {
+    id: 'bakery_bread',
+    title: 'Sesame Pastry Loaves',
+    photoUrl: 'assets/photos/bakery_bread.jpg',
+    imageDescription: 'A close-up of freshly baked golden pastry loaves topped with white sesame seeds and dark raisins, sliced in half and stacked on a round white porcelain plate resting on a striped café table.',
+    sampleAnswer: 'Two halves of a freshly baked savory pastry sit stacked on a white ceramic plate at a café table. The golden crust is generously sprinkled with sesame seeds, revealing a soft porous interior dotted with raisins. In the blurred background, a customer wearing a blue sweater rests near the wooden table.'
+  },
+  {
+    id: 'cycling_park',
+    title: 'BMX Bicycle Jump',
+    photoUrl: 'assets/photos/cycling_park.jpg',
+    imageDescription: 'A male BMX cyclist wearing a black t-shirt, gray jeans, sneakers, and a dark skate helmet soars high in midair over green treetops during an outdoor bicycle jump against a pale dusk sky.',
+    sampleAnswer: 'Against a clear evening sky, a BMX rider performs an athletic midair jump well above the green treetops. Wearing a black shirt, gray jeans, and a protective helmet, the cyclist grips the handlebars tightly with both knees bent over the frame. The corner of a red ramp sits near the bottom left edge.'
+  },
+  {
+    id: 'classroom_lecture',
+    title: 'Snowy University Campus',
+    photoUrl: 'assets/photos/classroom_lecture.jpg',
+    imageDescription: 'A snow-covered lawn with crisscrossing footprints stretches in front of a dark brown brick university lecture hall building and row of evergreen shrubs trimmed along the entrance under a pale winter sky.',
+    sampleAnswer: 'Footprints wind across a fresh blanket of snow covering the open courtyard in front of a dark brick university building. Neatly trimmed evergreen bushes and bare winter trees frame the quiet lecture hall under a flat overcast sky. To the left, a small picnic table stands deserted in the cold weather.'
+  },
+  {
+    id: 'soccer_match',
+    title: 'Stadium Soccer Match',
+    photoUrl: 'assets/photos/soccer_match.jpg',
+    imageDescription: 'Two soccer teams wearing red and white uniforms compete across a wide grassy stadium pitch. Spectators watch from tiered concrete grandstands behind an orange perimeter wall framed by tall leafy trees and city apartments.',
+    sampleAnswer: 'In an open-air stadium, soccer players in red and white jerseys spread out across a lush green field during an afternoon match. Small groups of spectators sit along the tiered concrete bleachers overlooking the running track and goal net. Tall trees and multi-story apartment buildings rise in the hazy background.'
+  },
+  {
+    id: 'outdoor_cafe',
+    title: 'Sidewalk Bistro Dinner',
+    photoUrl: 'assets/photos/outdoor_cafe.jpg',
+    imageDescription: 'A man in a dark jacket and a woman wearing glasses and a black sweater sit at a black outdoor bistro table at night looking down at their phones beside two white plates of fresh green salad, a wine bottle, and water glasses.',
+    sampleAnswer: 'At an evening sidewalk table paved with stone tiles, a man and woman pause over dinner to check their smartphones. Two white plates filled with leafy green salads sit on the black table alongside water tumblers, wine glasses, and a dark glass bottle. Other patrons stand talking near the doorway behind them.'
+  },
+  {
+    id: 'kayak_lake',
+    title: 'Mountain Lake Canoe',
+    photoUrl: 'assets/photos/kayak_lake.jpg',
+    imageDescription: 'Viewed from inside a canoe carrying colorful waterproof gear bags, a paddler wearing a gray hoodie, khaki cap, and green life vest dips a striped wooden paddle into calm lake water facing a pine-lined shore and distant hills.',
+    sampleAnswer: 'From inside a loaded canoe, a traveler wearing a beige cap and green life jacket paddles calmly across a vast mountain lake. Droplets of water trail from the striped wooden paddle, creating gentle ripples beside bright red and yellow dry bags packed in the boat. Dense pine forests and distant hills line the horizon.'
+  },
+  {
+    id: 'bookstore_browse',
+    title: 'Independent Wooden Bookstore',
+    photoUrl: 'assets/photos/bookstore_browse.jpg',
+    imageDescription: 'Three visitors browse books inside a brightly lit independent bookstore featuring natural wood floor-to-ceiling bookshelves, a trestle wooden display table covered with curated titles, and ceiling track spotlights.',
+    sampleAnswer: 'Inside a cozy independent bookstore illuminated by overhead track spotlights, three customers examine books displayed on a wooden trestle table. Floor-to-ceiling timber shelves along the left wall hold rows of neatly organized volumes in varied colors. One visitor carrying a green backpack chats near the checkout area on the right.'
+  },
+  {
+    id: 'autumn_park',
+    title: 'Autumn Park Dog Walk',
+    photoUrl: 'assets/photos/autumn_park.jpg',
+    imageDescription: 'From behind, a man in a blue jacket and a woman in a dark coat walk side by side along a sunlit stone park path, holding a long red leash leading their black dog amid glowing golden autumn maple trees.',
+    sampleAnswer: 'Bathed in warm late-afternoon sunlight, two people stroll side by side down a winding paved path in an autumn park. Wearing warm jackets, they cast long shadows across the brick walkway while guiding a small black dog ahead on a red leash. Vibrant golden and orange tree leaves glow against the sky.'
+  },
+  {
+    id: 'art_gallery',
+    title: 'Art Exhibition Entrance',
+    photoUrl: 'assets/photos/art_gallery.jpg',
+    imageDescription: 'Museum visitors gather near the entrance of an art exhibition gallery displaying a large red informational wall banner on the right and a framed portrait painting lit inside the sunlit room ahead while security staff stand nearby.',
+    sampleAnswer: 'Several visitors gather near the doorway of a museum gallery during a popular art exhibition. Beyond a uniformed security guard and information desk on the right, guests walk toward an inner room displaying a framed painting under soft ceiling lights. A tall burgundy exhibition banner highlights the event title on the wall.'
+  },
+  {
+    id: 'construction_site',
+    title: 'Tower Crane Workers',
+    photoUrl: 'assets/photos/construction_site.jpg',
+    imageDescription: 'Two construction workers dressed in bright orange safety coveralls and white hard hats inspect machinery on the elevated deck of a tall blue tower crane overlooking urban apartment blocks and wooded hills.',
+    sampleAnswer: 'High above a residential neighborhood, two construction workers wearing bright orange protective suits and white helmets work atop a massive blue tower crane. One stands near the central winch mechanism while another operates controls inside the glass cabin on the right. City rooftops and distant hills stretch behind the steel structure.'
+  },
+  {
+    id: 'fisherman_shore',
+    title: 'Bridge Lift-Net Fisherman',
+    photoUrl: 'assets/photos/fisherman_shore.jpg',
+    imageDescription: 'Leaning over a concrete bridge railing above calm turquoise river water, a fisherman in a striped shirt pulls ropes connected to a long bamboo pole holding a wide circular fishing net against a distant city skyline.',
+    sampleAnswer: 'Standing along a concrete bridge railing, a fisherman leans forward to haul ropes attached to a large circular lift net suspended over green river water. A long bamboo pole extends outward over the surface to support the fine mesh cables. Across the wide river, mid-rise city buildings line the sunny waterfront.'
+  },
+  {
+    id: 'airport_terminal',
+    title: 'Airport Departure Hall',
+    photoUrl: 'assets/photos/airport_terminal.jpg',
+    imageDescription: 'Travelers wait near illuminated yellow Zone A and Zone B departure pillars beneath the sweeping curved white steel ceiling trusses of a spacious modern airport terminal, with passengers seated beside rolling suitcases on polished stone floors.',
+    sampleAnswer: 'Inside a vast modern airport terminal, curving white steel roof beams frame glowing yellow gate and zone signs overhead. Several travelers sit on black benches in the right foreground beside green and dark luggage, while others walk across the glossy floor toward check-in counters. Natural light filters cleanly through skylights.'
+  },
+  {
+    id: 'flower_shop',
+    title: 'Neighborhood Florist Shop',
+    photoUrl: 'assets/photos/flower_shop.jpg',
+    imageDescription: 'Outside a cozy white storefront decorated with a colorful floral hand-painted banner reading Grow With Us Florist and bright red awnings, potted ferns, red urn planters, and a wooden bench sit along a sunny curb next to a parked white SUV.',
+    sampleAnswer: 'A charming neighborhood flower shop features bright red awnings, hanging green ferns, and a colorful hand-painted signboard above glass doors. Two red planters filled with blooming flowers flank the entrance beside an empty wooden bench on the sidewalk. On the right, a white SUV parks neatly outside a neighboring small museum.'
   }
 ];
 

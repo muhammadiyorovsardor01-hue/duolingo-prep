@@ -1193,22 +1193,45 @@ const INTERACTIVE_LISTENING_BANK = [
 ];
 
 const PHOTO_PROMPTS = [
+  // Level 1 (6)
   { id: 'ph1', sceneId: 'coffee_shop', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the image below in detail. Talk about who is in the scene, what is behind the counter, and the atmosphere.' },
   { id: 'ph2', sceneId: 'family_kitchen', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the kitchen scene, what the cook is doing, and the equipment you see around him.' },
   { id: 'ph3', sceneId: 'park_dog', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the dog in the park, its appearance, and what else you notice in the setting.' },
+  { id: 'ph17', sceneId: 'beach_sunset', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the people on the beach, the ocean waves, and the colors of the sunset sky.' },
+  { id: 'ph18', sceneId: 'bakery_bread', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the baked pastry on the plate, its texture and toppings, and the café setting.' },
+  { id: 'ph19', sceneId: 'cycling_park', difficulty: 1, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what the cyclist is doing in midair, what he is wearing, and the sky behind him.' },
+
+  // Level 2 (6)
   { id: 'ph4', sceneId: 'rooftop_city', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what you see on the rooftop terrace and in the surrounding city skyline.' },
   { id: 'ph5', sceneId: 'university_library', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the students in the library, what they are doing, and what is on the table.' },
   { id: 'ph6', sceneId: 'farmers_market', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe this outdoor street market, including the people, produce, and buildings behind the stalls.' },
   { id: 'ph7', sceneId: 'train_station', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what is happening on this railway platform, who is waiting, and the overall mood.' },
+  { id: 'ph20', sceneId: 'classroom_lecture', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the snow-covered campus courtyard, the brick buildings, and what time of year it appears to be.' },
+  { id: 'ph21', sceneId: 'soccer_match', difficulty: 2, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the soccer match in the stadium, the players on the field, and the surrounding stands.' },
+
+  // Level 3 (6)
   { id: 'ph8', sceneId: 'science_lab', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe what the researcher is doing and what scientific equipment you observe in the laboratory.' },
   { id: 'ph9', sceneId: 'coastal_bridge', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the bridge, the water reflection, the weather, and the distant skyline.' },
   { id: 'ph10', sceneId: 'mountain_hike', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the outdoor trail scene, the backpacks in the foreground, and the forest surroundings.' },
   { id: 'ph11', sceneId: 'street_musician', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the two musicians on stage, their instruments, and the concert setting.' },
+  { id: 'ph22', sceneId: 'outdoor_cafe', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the two people at the outdoor table, what they are doing, and what is in front of them.' },
+  { id: 'ph23', sceneId: 'kayak_lake', difficulty: 3, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the person paddling the canoe on the lake, the gear inside the boat, and the shoreline ahead.' },
+
+  // Level 4 (6)
   { id: 'ph12', sceneId: 'office_meeting', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the coworkers in this office meeting, what is on the table, and how they are interacting.' },
   { id: 'ph13', sceneId: 'harbor_boats', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe this harbor sunset scene, including the pier silhouettes, lighting, and reflections on the water.' },
   { id: 'ph14', sceneId: 'pottery_workshop', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the artisans in this sunlit workshop, what they are carrying, and how the clay bowls are arranged.' },
+  { id: 'ph24', sceneId: 'bookstore_browse', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the interior of this bookstore, how the books are arranged, and what the customers are doing.' },
+  { id: 'ph25', sceneId: 'autumn_park', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the two people walking their dog along the autumn park path and how sunlight shapes the scene.' },
+  { id: 'ph26', sceneId: 'art_gallery', difficulty: 4, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the visitors entering this art exhibition gallery and the spatial layout of the room.' },
+
+  // Level 5 (6)
   { id: 'ph15', sceneId: 'snowy_street', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe this snowy evening street scene, contrasting the warm storefront lights with the cold weather and city traffic.' },
-  { id: 'ph16', sceneId: 'botanical_greenhouse', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the architecture and plant life inside this botanical conservatory in rich detail.' }
+  { id: 'ph16', sceneId: 'botanical_greenhouse', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the architecture and plant life inside this botanical conservatory in rich detail.' },
+  { id: 'ph27', sceneId: 'construction_site', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the workers on the tower crane high above the city and contrast their industrial task with the background.' },
+  { id: 'ph28', sceneId: 'fisherman_shore', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe how the fisherman operates the lift net from the bridge and contrast the foreground action with the urban background.' },
+  { id: 'ph29', sceneId: 'airport_terminal', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the architectural scale of the airport terminal and the contrasting pace of travelers inside.' },
+  { id: 'ph30', sceneId: 'flower_shop', difficulty: 5, prompt: 'Write a description of the image below for 1 minute.', speakPrompt: 'Describe the storefront design of this neighborhood florist shop and the visual details along the sidewalk.' }
 ];
 
 const INTERACTIVE_WRITING_BANK = [
@@ -1649,17 +1672,27 @@ export function pickQuestionFromBank(type, difficulty = 3, usedIds = new Set(), 
     return shuffleArray(oldestSlice)[0];
   };
 
-  // Prioritize exact difficulty over skipping seenIds so fixed Levels 1..5 never silently downgrade
-  const tiers = [
-    all.filter((q) => isExact(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
-    all.filter((q) => isExact(q) && !usedIds.has(q.id)),
-    all.filter((q) => isNear(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
-    all.filter((q) => isNear(q) && !usedIds.has(q.id)),
-    all.filter((q) => isExact(q)),
-    all.filter((q) => isNear(q)),
-    all.filter((q) => !usedIds.has(q.id)),
-    all
-  ];
+  // For photo tasks, cycle through all unseen photos across the full bank before repeating any
+  const tiers = (type === 'write_photo' || type === 'speak_photo')
+    ? [
+        all.filter((q) => isExact(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
+        all.filter((q) => isNear(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
+        all.filter((q) => !usedIds.has(q.id) && !seenIds.has(q.id)),
+        all.filter((q) => isExact(q) && !usedIds.has(q.id)),
+        all.filter((q) => isNear(q) && !usedIds.has(q.id)),
+        all.filter((q) => !usedIds.has(q.id)),
+        all
+      ]
+    : [
+        all.filter((q) => isExact(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
+        all.filter((q) => isExact(q) && !usedIds.has(q.id)),
+        all.filter((q) => isNear(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
+        all.filter((q) => isNear(q) && !usedIds.has(q.id)),
+        all.filter((q) => isExact(q)),
+        all.filter((q) => isNear(q)),
+        all.filter((q) => !usedIds.has(q.id)),
+        all
+      ];
 
   for (const tier of tiers) {
     const candidates = byPolar(tier);
