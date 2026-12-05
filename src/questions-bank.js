@@ -1,4 +1,5 @@
 import { SCENES } from './scenes.js';
+import { READ_SELECT_BANK } from './read-select-bank.js';
 import {
   generateDynamicFillBlanks,
   generateDynamicReadComplete,
@@ -172,150 +173,6 @@ export const QUESTION_TYPES = [
 export function getQuestionTypeMeta(typeId) {
   return QUESTION_TYPES.find((t) => t.id === typeId) || QUESTION_TYPES[0];
 }
-
-const READ_SELECT_LEVELS = [
-  {
-    difficulty: 1,
-    real: [
-      'airport', 'balance', 'battery', 'bedroom', 'bicycle', 'blanket',
-      'breakfast', 'brother', 'calendar', 'century', 'chicken', 'climate',
-      'clothes', 'college', 'comfort', 'company', 'concert', 'country',
-      'culture', 'deliver', 'diamond', 'evening', 'example', 'factory',
-      'festival', 'gallery', 'garbage', 'garden', 'grocery', 'history',
-      'holiday', 'hospital', 'journey', 'kitchen', 'lantern', 'library',
-      'luggage', 'machine', 'message', 'morning', 'mountain', 'neighbor',
-      'package', 'patient', 'picture', 'present', 'problem', 'promise',
-      'quarter', 'respect', 'schedule', 'science', 'station', 'student',
-      'subject', 'teacher', 'traffic', 'umbrella', 'village', 'weather'
-    ],
-    fake: [
-      'incredient', 'mistraveling', 'confusation', 'unhelpish', 'believation', 'friendlessity',
-      'misrememberful', 'happyment', 'carefullyness', 'studyness', 'explaination', 'thinkment',
-      'travelment', 'readation', 'playness', 'talkment', 'adventury', 'balancity',
-      'comfortation', 'deliverment', 'examplish', 'festivality', 'genuinenessy', 'horizonful',
-      'journeyment', 'kitchenly', 'lanternize', 'messagify', 'naturalment', 'patientive',
-      'quarterish', 'respectation', 'plinter', 'flomber', 'trindle', 'spolish',
-      'drankle', 'stovely', 'snorpel', 'blimber', 'grindle', 'fropper',
-      'climberish', 'branket', 'chindle', 'skalper', 'vondle', 'twindle',
-      'slomber', 'prindle', 'morkish', 'brentle', 'flander', 'glintry',
-      'shambley', 'trobble', 'wimpley', 'crumbley', 'dramble', 'sprentle'
-    ]
-  },
-  {
-    difficulty: 2,
-    real: [
-      'abundant', 'accurate', 'achieve', 'adequate', 'adjacent', 'adventure',
-      'allocate', 'article', 'average', 'benefit', 'capture', 'celebrate',
-      'challenge', 'compare', 'compromise', 'confirm', 'connect', 'consequence',
-      'consider', 'contain', 'curiosity', 'decision', 'decline', 'describe',
-      'develop', 'discover', 'display', 'distinct', 'economy', 'emerge',
-      'encourage', 'exchange', 'explain', 'explore', 'familiar', 'feature',
-      'flexible', 'generate', 'gradual', 'grateful', 'harvest', 'hesitate',
-      'improve', 'include', 'increase', 'inspire', 'involve', 'justice',
-      'maintain', 'measure', 'moderate', 'natural', 'observe', 'ordinary',
-      'organize', 'perform', 'persuade', 'predict', 'prepare', 'prevent'
-    ],
-    fake: [
-      'untrastive', 'relimination', 'flimbering', 'dispartment', 'explanory', 'tranquilityness',
-      'adjacenceful', 'compenstate', 'reluctation', 'abundanize', 'persuadation', 'moderatelyness',
-      'strategiful', 'hesitatious', 'accuratement', 'consequate', 'achievent', 'benefitical',
-      'capturization', 'declinement', 'emergify', 'flexiblenessly', 'gradualment', 'harvestive',
-      'inspirate', 'justicely', 'maintaination', 'observify', 'predictment', 'recoverance',
-      'squeezation', 'whisperment', 'comparify', 'confirmish', 'connectation', 'considerful',
-      'describement', 'developify', 'displayment', 'economish', 'encouragify', 'exchangive',
-      'explorish', 'featurize', 'generatish', 'improvation', 'includement', 'increasify',
-      'involvementy', 'measurize', 'observate', 'organizify', 'performish', 'preparate',
-      'preventify', 'providation', 'replacify', 'requirment', 'suggestiveful', 'supportation'
-    ]
-  },
-  {
-    difficulty: 3,
-    real: [
-      'advocate', 'ambiguous', 'apparent', 'approach', 'arbitrary', 'assemble',
-      'attribute', 'capacity', 'coherent', 'collapse', 'compile', 'complement',
-      'conclude', 'conduct', 'conflict', 'consensus', 'consist', 'constant',
-      'consume', 'context', 'contrast', 'criteria', 'crucial', 'cumulative',
-      'deficit', 'demonstrate', 'derive', 'diagnose', 'diverse', 'domestic',
-      'dominant', 'elaborate', 'eliminate', 'emphasis', 'empirical', 'enhance',
-      'establish', 'evaluate', 'evident', 'feasible', 'forecast', 'genuine',
-      'horizon', 'implement', 'incentive', 'inevitable', 'integrate', 'interpret',
-      'justify', 'neglect', 'outcome', 'paradigm', 'plausible', 'priority',
-      'regulate', 'relevant', 'reluctant', 'resilient', 'simulate', 'sustainable'
-    ],
-    fake: [
-      'prevalate', 'subverent', 'intermize', 'graduatious', 'quantisible', 'reconsidate',
-      'apprehendive', 'plausivate', 'thresholize', 'coherentiate', 'incentivate', 'empiricate',
-      'advocatious', 'cumulativity', 'paradigmal', 'apparify', 'compilate', 'criterialize',
-      'diagnosify', 'elaboratious', 'forecastive', 'integratify', 'justificatious', 'neglectfuly',
-      'outcomish', 'prioritify', 'regulational', 'simulatious', 'transmittive', 'undergoment',
-      'venturize', 'withdrawment', 'arbitrify', 'assemblate', 'attributiveful', 'capacitify',
-      'collapsate', 'concludify', 'conductious', 'consensualy', 'constantize', 'consumptivey',
-      'contextify', 'contrastivey', 'crucialize', 'deficitize', 'demonstratify', 'derivationaly',
-      'diversifyment', 'domesticment', 'dominancify', 'eliminatish', 'emphasizey', 'enhanciveful',
-      'establishify', 'evaluatish', 'evidentize', 'implementish', 'interpretify', 'relevancify'
-    ]
-  },
-  {
-    difficulty: 4,
-    real: [
-      'accomplish', 'alleviate', 'ambivalent', 'articulate', 'ascertain', 'augment',
-      'benevolent', 'bolster', 'catalyst', 'circumvent', 'coalition', 'coincide',
-      'compelling', 'comprehensive', 'concede', 'concur', 'conducive', 'constrain',
-      'contingent', 'converge', 'correlate', 'credible', 'culminate', 'deduce',
-      'deliberate', 'depict', 'deteriorate', 'deviate', 'discrepancy', 'disseminate',
-      'divergent', 'elevate', 'eloquent', 'endeavor', 'erratic', 'exacerbate',
-      'exemplify', 'facilitate', 'fluctuate', 'formidable', 'harmonize', 'hypothetical',
-      'immerse', 'imperative', 'implicit', 'incur', 'indigenous', 'inherent',
-      'jeopardize', 'legitimate', 'lucrative', 'manifest', 'meticulous', 'mitigate',
-      'nuance', 'nurture', 'perceive', 'pragmatic', 'preclude', 'proliferate'
-    ],
-    fake: [
-      'conglurate', 'strenuousity', 'proclivate', 'benevolenceful', 'obliquence', 'mitigulate',
-      'fluctuosity', 'scrutinizate', 'pragmatify', 'discrepate', 'exacerbrate', 'proliferious',
-      'ambivalate', 'meticulize', 'alleviationly', 'precludence', 'accomplishify', 'bolsterize',
-      'constrainal', 'deducify', 'elevatious', 'facilitory', 'harmonizant', 'immersiveful',
-      'jeopardify', 'manifestory', 'nurturation', 'perceivious', 'reinforcive', 'speculational',
-      'traversify', 'validatize', 'articulatify', 'ascertainize', 'augmentiveful', 'catalyzeish',
-      'circumventish', 'coalitionaly', 'coincidify', 'compellinglyness', 'concedement', 'concurrenceful',
-      'conducivify', 'contingentize', 'convergify', 'correlatious', 'credibilize', 'culminatish',
-      'deliberatify', 'depictatious', 'deteriorify', 'deviatish', 'disseminatize', 'divergencify',
-      'endeavorfuly', 'erraticize', 'exemplificize', 'formidablize', 'hypothesizey', 'nuancify'
-    ]
-  },
-  {
-    difficulty: 5,
-    real: [
-      'acumen', 'alacrity', 'ameliorate', 'anachronism', 'anomalous', 'antithesis',
-      'apocryphal', 'assiduous', 'belligerent', 'cacophony', 'capricious', 'chicanery',
-      'circumspect', 'clandestine', 'cogent', 'commensurate', 'compendium', 'concomitant',
-      'corroborate', 'deleterious', 'diatribe', 'diffident', 'ebullient', 'enervate',
-      'ephemeral', 'equanimity', 'equivocate', 'esoteric', 'exculpate', 'exigent',
-      'fastidious', 'garrulous', 'gregarious', 'halcyon', 'hegemony', 'iconoclast',
-      'idiosyncrasy', 'ignominious', 'impeccable', 'implacable', 'inchoate', 'indolent',
-      'insidious', 'intransigent', 'invective', 'juxtapose', 'laconic', 'magnanimous',
-      'mendacious', 'mercurial', 'munificent', 'nefarious', 'obfuscate', 'obsequious',
-      'ostentatious', 'parsimonious', 'pernicious', 'perspicacious', 'quixotic', 'ubiquitous'
-    ],
-    fake: [
-      'perspicuate', 'confabulious', 'veritacious', 'ubiquitence', 'ephemerious', 'corroborify',
-      'magnanimious', 'obfuscal', 'recalcitrious', 'juxtaposent', 'equanimical', 'taciturnize',
-      'superfluicate', 'intransigentize', 'anachronate', 'circumspectious', 'acumenize', 'belligerencyful',
-      'clandestinize', 'deleteriousity', 'eloquate', 'fastidial', 'gregariate', 'halcyonize',
-      'impeccablist', 'laconify', 'munificate', 'nefariate', 'ostentatify', 'perniciousity',
-      'quixotize', 'sagacify', 'alacritious', 'ameliorify', 'anomalize', 'antithesify',
-      'apocryphate', 'assiduosity', 'cacophonify', 'capriciate', 'chicanerize', 'cogentify',
-      'commensurify', 'compendiate', 'concomitancyful', 'diatribize', 'diffidencify', 'ebullientize',
-      'enervatish', 'equivocatoryful', 'esotericize', 'exculpatify', 'exigencify', 'garrulosityful',
-      'hegemonizey', 'iconoclastify', 'idiosyncratify', 'ignominify', 'implacablize', 'parsimoniate'
-    ]
-  }
-];
-
-let rsSeq = 1;
-const READ_SELECT_BANK = READ_SELECT_LEVELS.flatMap(({ difficulty, real, fake }) => [
-  ...real.map((word) => ({ id: `rs${rsSeq++}`, word, isReal: true, difficulty })),
-  ...fake.map((word) => ({ id: `rs${rsSeq++}`, word, isReal: false, difficulty }))
-]);
 
 const FILL_BLANKS_BANK = [
   { id: 'fb1', difficulty: 1, before: 'Students are encouraged to arrive early so they can ', prefix: 'prep', missing: 'are', after: ' for the laboratory session.', fullWord: 'prepare' },
@@ -1776,6 +1633,22 @@ export function pickQuestionFromBank(type, difficulty = 3, usedIds = new Set(), 
   const isExact = (q) => (q.difficulty || 3) === difficulty;
   const isNear = (q) => Math.abs((q.difficulty || 3) - difficulty) <= 1;
 
+  const seenRank = new Map();
+  let rIdx = 0;
+  for (const id of seenIds) {
+    seenRank.set(id, rIdx++);
+  }
+
+  const pickLeastRecent = (candidates) => {
+    const unseen = candidates.filter((q) => !seenRank.has(q.id));
+    if (unseen.length > 0) {
+      return shuffleArray(unseen)[0];
+    }
+    const sorted = [...candidates].sort((a, b) => (seenRank.get(a.id) ?? -1) - (seenRank.get(b.id) ?? -1));
+    const oldestSlice = sorted.slice(0, Math.max(1, Math.ceil(sorted.length * 0.25)));
+    return shuffleArray(oldestSlice)[0];
+  };
+
   // Prioritize exact difficulty over skipping seenIds so fixed Levels 1..5 never silently downgrade
   const tiers = [
     all.filter((q) => isExact(q) && !usedIds.has(q.id) && !seenIds.has(q.id)),
@@ -1791,12 +1664,12 @@ export function pickQuestionFromBank(type, difficulty = 3, usedIds = new Set(), 
   for (const tier of tiers) {
     const candidates = byPolar(tier);
     if (candidates.length > 0) {
-      return shuffleArray(candidates)[0];
+      return pickLeastRecent(candidates);
     }
   }
   for (const tier of tiers) {
     if (tier.length > 0) {
-      return shuffleArray(tier)[0];
+      return pickLeastRecent(tier);
     }
   }
   return null;

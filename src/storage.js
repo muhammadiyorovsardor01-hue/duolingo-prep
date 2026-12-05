@@ -103,7 +103,7 @@ export function sanitizeStateForCloud(state = loadState()) {
     dailyActivity: src.dailyActivity && typeof src.dailyActivity === 'object' ? src.dailyActivity : {},
     mistakes: Array.isArray(src.mistakes) ? src.mistakes.slice(0, 200) : [],
     seenIds: src.seenIds && typeof src.seenIds === 'object' ? src.seenIds : {},
-    recentWords: Array.isArray(src.recentWords) ? src.recentWords.slice(-120) : []
+    recentWords: Array.isArray(src.recentWords) ? src.recentWords.slice(-250) : []
   };
 }
 
@@ -184,10 +184,10 @@ export function mergeStates(localState, cloudState) {
   for (const k of seenKeys) {
     const combined = [...(cloud.seenIds?.[k] || []), ...(local.seenIds?.[k] || [])];
     const uniq = Array.from(new Set(combined.filter(Boolean)));
-    seenIds[k] = uniq.slice(-400);
+    seenIds[k] = uniq.slice(-2000);
   }
 
-  const recentWords = Array.from(new Set([...(cloud.recentWords || []), ...(local.recentWords || [])])).slice(-120);
+  const recentWords = Array.from(new Set([...(cloud.recentWords || []), ...(local.recentWords || [])])).slice(-250);
 
   const settings = {
     ...DEFAULT_SETTINGS,
